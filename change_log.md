@@ -2,6 +2,14 @@
 
 All notable changes to `howldesign` are recorded in this file.
 
+## 1.1.0 (2026-12-30)
+
+### Added
+- **Interactive Live Skill Demo Studio (`docs/index.html`, `docs/app.js`, `docs/styles.css`):** Added a mobile-first live studio where visitors switch between all 4 style lanes, 9 targets, and 4 palettes, test quick slop presets or paste raw prompts, toggle per-target UI safe-zone guides on a live SVG preview, inspect stripped slop tokens and standardized output, and copy either the linted prompt or clean SVG overlay markup.
+- **8-Platform Mobile Install & Download Hub:** Expanded the ARIA tablist to dedicated guides for **ChatGPT**, **Claude**, **Gemini**, **Claude Code**, **OpenCode**, **Codex**, **AGY (Antigravity)**, and **Go**, alongside direct downloads for `howldesign-portable.md`, `howldesign-compact.md`, `manifest.json`, and the repository `.zip`.
+- **Synced manifest asset (`scripts/build_portable.py`):** Added `manifest_docs_path` to `manifest.json` and synced byte-identical `docs/assets/manifest.json` with `--check` drift verification.
+- **Validation tests (`tests/test_howldesign.py`):** Added assertions for `docs/assets/manifest.json` parity, drift detection, live demo controls, download links, all 8 platform tabs/panels, and `createElementNS` SVG rendering.
+
 ## 1.0.1 (2026-12-30)
 
 ### Fixed

@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>howldesign — Anti-Slop Visual Design Skill</title>
-  <meta name="description" content="A portable, Markdown-first anti-slop visual design skill with strict style lanes, 2-to-3 color palettes, zero-text overlay rules, and safe-zone specs for 9 platforms." />
+  <meta name="description" content="Try howldesign live in your browser, download CLI bundles or manifest.json, and install across ChatGPT, Claude, Gemini, Claude Code, OpenCode, Codex, AGY, and Go." />
   <link rel="canonical" href="https://howlcipher.github.io/howldesign/" />
   <meta property="og:url" content="https://howlcipher.github.io/howldesign/" />
   <meta property="og:title" content="howldesign — Anti-Slop Visual Design Skill" />
-  <meta property="og:description" content="Replace glossy AI slop with disciplined drafting rules, 2-to-3 color matte palettes, zero embedded text, and safe zones for 9 platforms." />
+  <meta property="og:description" content="Interactive anti-slop prompt linter, live SVG safe-zone preview, and one-tap installs for ChatGPT, Claude, Gemini, Claude Code, OpenCode, Codex, AGY, and Go." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://howlcipher.github.io/howldesign/assets/og-card.png" />
   <meta property="og:image:width" content="1200" />
@@ -16,7 +16,7 @@
   <meta property="og:image:alt" content="howldesign Swiss Blueprint preview card showing Anti-Slop Visual Design Skill" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="howldesign — Anti-Slop Visual Design Skill" />
-  <meta name="twitter:description" content="Portable anti-slop rules, style lanes, palettes, and safe-zone specs for AI agents and human designers." />
+  <meta name="twitter:description" content="Portable anti-slop rules, live SVG demo studio, and installs for 8 chatbot and CLI platforms." />
   <meta name="twitter:image" content="https://howlcipher.github.io/howldesign/assets/og-card.png" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
@@ -36,9 +36,10 @@
         <span class="brand-name">howldesign</span>
       </a>
       <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#demo">Demo</a>
         <a href="#install">Install</a>
         <a href="#linter">Before / After</a>
-        <a href="#system">System Index</a>
+        <a href="#system">System</a>
         <a href="https://github.com/howlcipher/howldesign" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
     </div>
@@ -49,15 +50,19 @@
       <div class="container">
         <p class="eyebrow">
           <span class="accent-rule" aria-hidden="true"></span>
-          SPEC 1.0.0 / PORTABLE DESIGN SKILL
+          SPEC 1.1.0 / MOBILE-FIRST DESIGN SKILL
         </p>
         <h1>Stop generating glossy AI slop.</h1>
         <p class="hero-lead">
           AI graphics look fake when prompts ask for hype adjectives (<em>cinematic</em>, <em>8k</em>, <em>glowing neon</em>)
-          instead of craft constraints. <strong>howldesign</strong> gives agents and humans a strict, Markdown-first
-          ruleset: four style lanes, four 2-to-3 color matte palettes, zero text inside generated images, and exact
-          safe-zone specs across nine publishing targets.
+          instead of craft constraints. <strong>howldesign</strong> enforces four style lanes, four 2-to-3 color matte
+          palettes, zero text inside generated images, and exact safe-zone specs across nine publishing targets.
         </p>
+
+        <div class="hero-cta-row">
+          <a class="btn btn-primary hero-cta" href="#demo">Try Live Demo</a>
+          <a class="btn btn-secondary hero-cta" href="#install">Install &amp; Download</a>
+        </div>
 
         <div class="principles-grid" aria-label="Why use howldesign">
           <article class="principle-card">
@@ -88,14 +93,173 @@
       </div>
     </section>
 
-    <section id="install" class="section">
+    <section id="demo" class="section section-alt">
       <div class="container">
         <div class="section-header">
           <p class="section-tag">SECTION 01</p>
-          <h2>Install &amp; One-Tap Copy</h2>
+          <h2>Interactive Live Skill Demo</h2>
           <p class="section-lead">
-            Copy a single compiled Markdown bundle directly on mobile or desktop, download it offline,
-            or clone the modular repo for coding agents and Go/CLI routers.
+            Paste a messy prompt, choose a style lane, target platform, and matte palette, and watch
+            <code>howldesign</code> strip slop tokens, protect UI safe zones, and emit a clean prompt plus SVG overlay.
+          </p>
+        </div>
+
+        <div class="demo-studio">
+          <div class="demo-controls">
+            <div class="control-block">
+              <span class="control-label">Style Lane</span>
+              <div id="demo-style-group" class="chip-grid chip-grid-2" role="group" aria-label="Style lane">
+                <button type="button" class="chip-btn" data-demo-style="schematic" aria-pressed="true">schematic</button>
+                <button type="button" class="chip-btn" data-demo-style="flat-vector" aria-pressed="false">flat-vector</button>
+                <button type="button" class="chip-btn" data-demo-style="hand-inked" aria-pressed="false">hand-inked</button>
+                <button type="button" class="chip-btn" data-demo-style="badge-icon" aria-pressed="false">badge-icon</button>
+              </div>
+            </div>
+
+            <div class="control-block">
+              <label class="control-label" for="demo-target-select">Target Platform</label>
+              <select id="demo-target-select" class="demo-select">
+                <option value="youtube" selected>youtube — 16:9 (1280x720)</option>
+                <option value="linkedin">linkedin — 4:5 (1080x1350)</option>
+                <option value="blog">blog — 1.91:1 OG / 16:9 (1200x630)</option>
+                <option value="instagram">instagram — 4:5 Feed (1080x1350)</option>
+                <option value="facebook">facebook — 1.91:1 (1200x630)</option>
+                <option value="x-twitter">x-twitter — 16:9 (1600x900)</option>
+                <option value="github-readme">github-readme — 16:9 (1280x720)</option>
+                <option value="slide-deck">slide-deck — 16:9 (1920x1080)</option>
+                <option value="general-web">general-web — 16:9 (1600x900)</option>
+              </select>
+            </div>
+
+            <div class="control-block">
+              <span class="control-label">Curated Palette (2-3 Hex Max)</span>
+              <div id="demo-palette-group" class="chip-grid chip-grid-2" role="group" aria-label="Curated palette">
+                <button type="button" class="chip-btn palette-chip" data-demo-palette="swiss-blueprint" aria-pressed="true">
+                  <span class="chip-dots" aria-hidden="true">
+                    <span class="swatch-dot" style="background:#F4F1EA"></span>
+                    <span class="swatch-dot" style="background:#14213D"></span>
+                    <span class="swatch-dot" style="background:#B83227"></span>
+                  </span>
+                  <span>Swiss Blueprint</span>
+                </button>
+                <button type="button" class="chip-btn palette-chip" data-demo-palette="darkroom-carbon" aria-pressed="false">
+                  <span class="chip-dots" aria-hidden="true">
+                    <span class="swatch-dot" style="background:#121417"></span>
+                    <span class="swatch-dot" style="background:#EAE6DF"></span>
+                    <span class="swatch-dot" style="background:#D97724"></span>
+                  </span>
+                  <span>Darkroom Carbon</span>
+                </button>
+                <button type="button" class="chip-btn palette-chip" data-demo-palette="editorial-ink" aria-pressed="false">
+                  <span class="chip-dots" aria-hidden="true">
+                    <span class="swatch-dot" style="background:#FAF7F0"></span>
+                    <span class="swatch-dot" style="background:#18181B"></span>
+                  </span>
+                  <span>Editorial Ink</span>
+                </button>
+                <button type="button" class="chip-btn palette-chip" data-demo-palette="botanical-press" aria-pressed="false">
+                  <span class="chip-dots" aria-hidden="true">
+                    <span class="swatch-dot" style="background:#F2EFE9"></span>
+                    <span class="swatch-dot" style="background:#1B4332"></span>
+                    <span class="swatch-dot" style="background:#A64B2A"></span>
+                  </span>
+                  <span>Botanical Press</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="control-block">
+              <span class="control-label">Quick Slop Presets</span>
+              <div class="preset-row" role="group" aria-label="Sample raw slop prompts">
+                <button type="button" class="preset-btn" data-demo-preset="youtube-slop">YouTube slop</button>
+                <button type="button" class="preset-btn" data-demo-preset="linkedin-slop">LinkedIn slop</button>
+                <button type="button" class="preset-btn" data-demo-preset="readme-slop">README slop</button>
+              </div>
+            </div>
+
+            <div class="control-block">
+              <label class="control-label" for="demo-input">Raw Prompt to Lint</label>
+              <textarea
+                id="demo-input"
+                class="demo-textarea"
+                rows="4"
+              >Create a cinematic, hyper-realistic 8k glowing neon futuristic server rack with intricate details, volumetric lighting, purple and blue gradient background, clickbait arrows, warped badge text, trending on ArtStation, masterpiece.</textarea>
+            </div>
+
+            <div class="control-block">
+              <label class="control-label" for="demo-headline">External SVG Overlay Headline (Optional)</label>
+              <input
+                id="demo-headline"
+                class="demo-input-line"
+                type="text"
+                maxlength="42"
+                value="Kill glossy AI slop"
+              />
+            </div>
+
+            <label class="safezone-toggle" for="demo-safezones">
+              <input id="demo-safezones" type="checkbox" checked />
+              <span>Show UI Safe-Zone Guides (dashed vermilion)</span>
+            </label>
+          </div>
+
+          <div class="demo-stage">
+            <div class="preview-card">
+              <div class="preview-head">
+                <span class="badge badge-good">LIVE SVG PREVIEW</span>
+                <span id="demo-preview-meta" class="preview-meta">schematic &middot; 16:9 (1280x720)</span>
+              </div>
+              <div id="demo-svg-host" class="demo-svg-host" aria-label="Live blueprint composition preview"></div>
+              <p id="demo-neg-note" class="preview-caption"></p>
+            </div>
+
+            <div class="output-card">
+              <div class="spec-row">
+                <div>
+                  <span class="spec-label">1. Design Spec</span>
+                  <p id="demo-spec-summary" class="spec-value"></p>
+                </div>
+                <div>
+                  <span class="spec-label">Palette (2-3 Hex Max)</span>
+                  <div id="demo-spec-swatches" class="swatch-strip" aria-label="Active demo palette colors"></div>
+                </div>
+              </div>
+              <p id="demo-neg-space" class="neg-space-line"></p>
+
+              <div class="output-section-head">
+                <span class="spec-label">2. Linted Image Prompt</span>
+                <button type="button" id="copy-demo-prompt-btn" class="mini-copy-btn">Copy Prompt</button>
+              </div>
+              <pre class="after-prompt-box"><code id="demo-linted-prompt"></code></pre>
+
+              <div class="output-section-head">
+                <span class="spec-label">3. Live Slop Audit</span>
+                <span id="demo-audit-badge" class="compare-meta"></span>
+              </div>
+              <ul id="demo-audit-list" class="audit-list audit-good"></ul>
+
+              <details class="svg-details">
+                <summary>4. Copyable SVG Overlay Snippet (no hazard guides)</summary>
+                <div class="svg-code-toolbar">
+                  <span class="svg-code-note">Vector text sits strictly over reserved matte space.</span>
+                  <button type="button" id="copy-demo-svg-btn" class="mini-copy-btn">Copy SVG</button>
+                </div>
+                <pre class="svg-code-box"><code id="demo-svg-code"></code></pre>
+              </details>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="install" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-tag">SECTION 02</p>
+          <h2>Install &amp; Download Hub</h2>
+          <p class="section-lead">
+            Copy a compiled bundle into any chatbot app on your phone, download offline files for CLI or Go tooling,
+            or jump straight to your platform tab below.
           </p>
         </div>
 
@@ -112,8 +276,7 @@
                 Copy Full Skill (Gems / Projects)
               </button>
               <p class="action-meta">
-                All rules, 4 styles, 4 palettes, and 9 targets. Best for Claude Projects, Gemini Gems, and Custom GPTs.
-                <a class="inline-download" href="./assets/howldesign-portable.md" download="howldesign-portable.md">Download .md</a>
+                Complete skill: rules, 4 styles, 4 palettes, and 9 targets. Best for Claude Projects, Gemini Gems, and Custom GPTs.
               </p>
             </div>
 
@@ -123,96 +286,171 @@
                 id="copy-compact-btn"
                 class="btn btn-secondary"
                 data-asset="./assets/howldesign-compact.md"
-                data-label="Copy Compact Skill (Custom Instructions)"
+                data-label="Copy Compact Skill (<3,500 chars)"
               >
-                Copy Compact Skill (Custom Instructions)
+                Copy Compact Skill (&lt;3,500 chars)
               </button>
               <p class="action-meta">
-                Under 3,500 characters for strict system prompt boxes and ChatGPT Custom Instructions.
-                <a class="inline-download" href="./assets/howldesign-compact.md" download="howldesign-compact.md">Download .md</a>
+                Condensed core rules under 3,500 characters for ChatGPT Custom Instructions and tight system prompt boxes.
               </p>
             </div>
           </div>
 
+          <div class="download-strip" aria-label="Direct CLI and offline downloads">
+            <a class="download-tile" href="./assets/howldesign-portable.md" download="howldesign-portable.md">
+              <span class="download-title">Full Skill (.md)</span>
+              <span class="download-meta">howldesign-portable.md</span>
+            </a>
+            <a class="download-tile" href="./assets/howldesign-compact.md" download="howldesign-compact.md">
+              <span class="download-title">Compact Skill (.md)</span>
+              <span class="download-meta">howldesign-compact.md</span>
+            </a>
+            <a class="download-tile" href="./assets/manifest.json" download="manifest.json">
+              <span class="download-title">Manifest (.json)</span>
+              <span class="download-meta">Go &amp; CLI discovery index</span>
+            </a>
+            <a class="download-tile" href="https://github.com/howlcipher/howldesign/archive/refs/heads/main.zip" download="howldesign-main.zip">
+              <span class="download-title">Full Repo (.zip)</span>
+              <span class="download-meta">All rules, targets &amp; scripts</span>
+            </a>
+          </div>
+
           <p id="copy-status" class="copy-status" role="status" aria-live="polite">
-            Ready. Bundles are fetched directly from local <code>./assets/</code> files.
+            Ready. Bundles and manifest are fetched directly from local <code>./assets/</code> files.
           </p>
         </div>
 
         <div class="tabs-shell">
-          <div class="tablist" role="tablist" aria-label="Installation platform guides">
-            <button
-              type="button"
-              id="tab-mobile"
-              class="tab-btn"
-              role="tab"
-              aria-selected="true"
-              aria-controls="panel-mobile"
-              tabindex="0"
-            >
-              Mobile Apps (Claude / ChatGPT / Gemini)
+          <div class="tablist tablist-8" role="tablist" aria-label="Platform install guides">
+            <button type="button" id="tab-chatgpt" class="tab-btn" role="tab" aria-selected="true" aria-controls="panel-chatgpt" tabindex="0">
+              <span class="tab-kind">Chatbot</span>
+              <span>ChatGPT</span>
             </button>
-            <button
-              type="button"
-              id="tab-desktop"
-              class="tab-btn"
-              role="tab"
-              aria-selected="false"
-              aria-controls="panel-desktop"
-              tabindex="-1"
-            >
-              Desktop Coding Agents (Claude Code / OpenCode / Gemini CLI)
+            <button type="button" id="tab-claude" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-claude" tabindex="-1">
+              <span class="tab-kind">Chatbot</span>
+              <span>Claude</span>
+            </button>
+            <button type="button" id="tab-gemini" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-gemini" tabindex="-1">
+              <span class="tab-kind">App &amp; CLI</span>
+              <span>Gemini</span>
+            </button>
+            <button type="button" id="tab-claude-code" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-claude-code" tabindex="-1">
+              <span class="tab-kind">CLI Agent</span>
+              <span>Claude Code</span>
+            </button>
+            <button type="button" id="tab-opencode" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-opencode" tabindex="-1">
+              <span class="tab-kind">CLI Agent</span>
+              <span>OpenCode</span>
+            </button>
+            <button type="button" id="tab-codex" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-codex" tabindex="-1">
+              <span class="tab-kind">CLI Agent</span>
+              <span>Codex</span>
+            </button>
+            <button type="button" id="tab-agy" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-agy" tabindex="-1">
+              <span class="tab-kind">CLI Agent</span>
+              <span>AGY</span>
+            </button>
+            <button type="button" id="tab-go" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-go" tabindex="-1">
+              <span class="tab-kind">CLI / SDK</span>
+              <span>Go</span>
             </button>
           </div>
 
-          <div
-            id="panel-mobile"
-            class="tab-panel"
-            role="tabpanel"
-            aria-labelledby="tab-mobile"
-          >
-            <div class="install-grid">
+          <div id="panel-chatgpt" class="tab-panel" role="tabpanel" aria-labelledby="tab-chatgpt">
+            <div class="platform-grid">
               <article class="install-card">
-                <h3>Claude Projects</h3>
+                <h3>ChatGPT Custom Instructions (Mobile &amp; Web)</h3>
                 <ol>
-                  <li>Tap <strong>Copy Full Skill</strong> above.</li>
-                  <li>Open Claude, create or edit a Project, and tap <strong>Project Knowledge</strong>.</li>
-                  <li>Add a text document or paste into <strong>Project Instructions</strong>, then ask for any graphic.</li>
+                  <li>Tap <strong>Copy Compact Skill</strong> (strictly under 3,500 characters).</li>
+                  <li>Open <strong>Settings &rarr; Personalization &rarr; Custom Instructions</strong>.</li>
+                  <li>Paste into <em>How would you like ChatGPT to respond?</em> and save.</li>
                 </ol>
+                <div class="panel-action-row">
+                  <button type="button" class="mini-copy-btn" data-asset="./assets/howldesign-compact.md" data-label="Copy Compact Skill">Copy Compact Skill</button>
+                  <a class="inline-download" href="./assets/howldesign-compact.md" download="howldesign-compact.md">Download .md</a>
+                </div>
               </article>
               <article class="install-card">
-                <h3>ChatGPT (Custom GPT / Instructions)</h3>
+                <h3>ChatGPT Custom GPT / Projects</h3>
                 <ol>
-                  <li>Tap <strong>Copy Compact Skill</strong> for Custom Instructions, or <strong>Full Skill</strong> for a Custom GPT knowledge file.</li>
-                  <li>Open <strong>Settings &rarr; Personalization</strong> (or your Custom GPT Instructions).</li>
-                  <li>Paste, save, and specify your target platform (for example, <code>youtube</code> or <code>linkedin</code>).</li>
+                  <li>Tap <strong>Copy Full Skill</strong> or download <code>howldesign-portable.md</code>.</li>
+                  <li>Upload <code>howldesign-portable.md</code> under <strong>Knowledge / Project Files</strong>.</li>
+                  <li>Tell the GPT to follow <code>howldesign</code> and name a target (for example, <code>youtube</code>).</li>
                 </ol>
-              </article>
-              <article class="install-card">
-                <h3>Gemini Gems</h3>
-                <ol>
-                  <li>Tap <strong>Copy Full Skill</strong> (or download <code>howldesign-portable.md</code>).</li>
-                  <li>Open Gemini, go to <strong>Gem Manager &rarr; New Gem</strong>.</li>
-                  <li>Paste into Instructions (or attach the downloaded <code>.md</code> file) and save.</li>
-                </ol>
+                <div class="panel-action-row">
+                  <button type="button" class="mini-copy-btn" data-asset="./assets/howldesign-portable.md" data-label="Copy Full Skill">Copy Full Skill</button>
+                  <a class="inline-download" href="./assets/howldesign-portable.md" download="howldesign-portable.md">Download .md</a>
+                </div>
               </article>
             </div>
           </div>
 
-          <div
-            id="panel-desktop"
-            class="tab-panel"
-            role="tabpanel"
-            aria-labelledby="tab-desktop"
-            hidden
-          >
-            <div class="install-grid">
+          <div id="panel-claude" class="tab-panel" role="tabpanel" aria-labelledby="tab-claude" hidden>
+            <div class="platform-grid">
               <article class="install-card">
-                <h3>Claude Code</h3>
+                <h3>Claude Projects (Web, iOS, Android)</h3>
                 <ol>
-                  <li>Clone directly into your global skills directory.</li>
-                  <li>Restart or open Claude Code in any workspace.</li>
-                  <li>Invoke <code>howldesign</code> with a target and topic.</li>
+                  <li>Tap <strong>Copy Full Skill</strong> (or download <code>howldesign-portable.md</code>).</li>
+                  <li>Create or open a Claude <strong>Project</strong> and open <strong>Project Knowledge</strong>.</li>
+                  <li>Add the Markdown text (or attach the <code>.md</code> file) and ask for any target graphic.</li>
+                </ol>
+                <div class="panel-action-row">
+                  <button type="button" class="mini-copy-btn" data-asset="./assets/howldesign-portable.md" data-label="Copy Full Skill">Copy Full Skill</button>
+                  <a class="inline-download" href="./assets/howldesign-portable.md" download="howldesign-portable.md">Download .md</a>
+                </div>
+              </article>
+              <article class="install-card">
+                <h3>Quick Chat Drop-In</h3>
+                <ol>
+                  <li>On a single chat without a Project, tap <strong>Copy Compact Skill</strong>.</li>
+                  <li>Paste it in your first message followed by your topic and platform.</li>
+                  <li>Receive the standardized Spec, Linted Prompt, Slop Audit, and SVG overlay.</li>
+                </ol>
+                <div class="panel-action-row">
+                  <button type="button" class="mini-copy-btn" data-asset="./assets/howldesign-compact.md" data-label="Copy Compact Skill">Copy Compact Skill</button>
+                  <a class="inline-download" href="./assets/howldesign-compact.md" download="howldesign-compact.md">Download .md</a>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div id="panel-gemini" class="tab-panel" role="tabpanel" aria-labelledby="tab-gemini" hidden>
+            <div class="platform-grid">
+              <article class="install-card">
+                <h3>Gemini Gems (Mobile &amp; Web)</h3>
+                <ol>
+                  <li>Tap <strong>Copy Full Skill</strong> or download <code>howldesign-portable.md</code>.</li>
+                  <li>Open Gemini and go to <strong>Gem Manager &rarr; New Gem</strong>.</li>
+                  <li>Paste into Instructions (or upload the file as Knowledge) and save.</li>
+                </ol>
+                <div class="panel-action-row">
+                  <button type="button" class="mini-copy-btn" data-asset="./assets/howldesign-portable.md" data-label="Copy Full Skill">Copy Full Skill</button>
+                  <a class="inline-download" href="./assets/howldesign-portable.md" download="howldesign-portable.md">Download .md</a>
+                </div>
+              </article>
+              <article class="install-card">
+                <h3>Gemini CLI</h3>
+                <ol>
+                  <li>Clone or symlink <code>howldesign</code> into <code>~/.gemini/skills/howldesign</code>.</li>
+                  <li>Reference <code>SKILL.md</code> from your <code>GEMINI.md</code> file.</li>
+                  <li>Invoke <code>howldesign</code> whenever generating prompts or overlays.</li>
+                </ol>
+                <div class="code-box">
+                  <pre><code>git clone https://github.com/howlcipher/howldesign.git ~/.gemini/skills/howldesign</code></pre>
+                  <button type="button" class="mini-copy-btn" data-copy-text="git clone https://github.com/howlcipher/howldesign.git ~/.gemini/skills/howldesign">Copy</button>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div id="panel-claude-code" class="tab-panel" role="tabpanel" aria-labelledby="tab-claude-code" hidden>
+            <div class="platform-grid">
+              <article class="install-card">
+                <h3>Global Skill Install</h3>
+                <ol>
+                  <li>Clone directly into <code>~/.claude/skills/howldesign</code>.</li>
+                  <li>Open Claude Code in any repository.</li>
+                  <li>Ask Claude Code to apply <code>howldesign</code> to your banner or thumbnail request.</li>
                 </ol>
                 <div class="code-box">
                   <pre><code>git clone https://github.com/howlcipher/howldesign.git ~/.claude/skills/howldesign</code></pre>
@@ -220,11 +458,31 @@
                 </div>
               </article>
               <article class="install-card">
-                <h3>OpenCode / Codex / Copilot</h3>
+                <h3>Project Symlink &amp; Single-File Fetch</h3>
                 <ol>
-                  <li>Clone into your local skills folder.</li>
-                  <li>Reference <code>AGENTS.md</code> and <code>SKILL.md</code> from your project instructions.</li>
-                  <li>Run the bundler after customizing any rule or target.</li>
+                  <li>Symlink into a repo's <code>.claude/skills/</code> folder for shared team runs.</li>
+                  <li>Or download the single portable Markdown bundle directly with <code>curl</code>.</li>
+                </ol>
+                <div class="code-box">
+                  <pre><code>mkdir -p .claude/skills &amp;&amp; ln -s /path/to/howldesign .claude/skills/howldesign</code></pre>
+                  <button type="button" class="mini-copy-btn" data-copy-text="mkdir -p .claude/skills && ln -s /path/to/howldesign .claude/skills/howldesign">Copy</button>
+                </div>
+                <div class="code-box">
+                  <pre><code>curl -fsSL https://howlcipher.github.io/howldesign/assets/howldesign-portable.md -o howldesign.md</code></pre>
+                  <button type="button" class="mini-copy-btn" data-copy-text="curl -fsSL https://howlcipher.github.io/howldesign/assets/howldesign-portable.md -o howldesign.md">Copy</button>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div id="panel-opencode" class="tab-panel" role="tabpanel" aria-labelledby="tab-opencode" hidden>
+            <div class="platform-grid">
+              <article class="install-card">
+                <h3>Project Install (OpenCode)</h3>
+                <ol>
+                  <li>Clone into <code>.agents/skills/howldesign</code> inside your project.</li>
+                  <li>Reference <code>AGENTS.md</code> and <code>SKILL.md</code> in your repo instructions.</li>
+                  <li>Rebuild bundles with <code>python3 scripts/build_portable.py</code> after edits.</li>
                 </ol>
                 <div class="code-box">
                   <pre><code>git clone https://github.com/howlcipher/howldesign.git .agents/skills/howldesign</code></pre>
@@ -232,15 +490,110 @@
                 </div>
               </article>
               <article class="install-card">
-                <h3>Gemini CLI &amp; Go / CLI Routers</h3>
+                <h3>Global OpenCode Skill Folder</h3>
                 <ol>
-                  <li>Clone the repo and reference <code>SKILL.md</code> in <code>GEMINI.md</code>.</li>
-                  <li>Point Go binaries or routers at <code>dist/manifest.json</code>.</li>
-                  <li>Verify parity with <code>python3 scripts/build_portable.py --check</code>.</li>
+                  <li>Install once into <code>~/.config/opencode/skills/howldesign</code>.</li>
+                  <li>Reuse the same rules across every OpenCode session.</li>
                 </ol>
                 <div class="code-box">
-                  <pre><code>ln -s "$(pwd)/.agents/skills/howldesign" ~/.gemini/skills/howldesign</code></pre>
-                  <button type="button" class="mini-copy-btn" data-copy-text='ln -s "$(pwd)/.agents/skills/howldesign" ~/.gemini/skills/howldesign'>Copy</button>
+                  <pre><code>mkdir -p ~/.config/opencode/skills &amp;&amp; git clone https://github.com/howlcipher/howldesign.git ~/.config/opencode/skills/howldesign</code></pre>
+                  <button type="button" class="mini-copy-btn" data-copy-text="mkdir -p ~/.config/opencode/skills && git clone https://github.com/howlcipher/howldesign.git ~/.config/opencode/skills/howldesign">Copy</button>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div id="panel-codex" class="tab-panel" role="tabpanel" aria-labelledby="tab-codex" hidden>
+            <div class="platform-grid">
+              <article class="install-card">
+                <h3>Codex Global Skill Install</h3>
+                <ol>
+                  <li>Clone into <code>~/.codex/skills/howldesign</code>.</li>
+                  <li>Codex reads <code>SKILL.md</code> and <code>AGENTS.md</code> automatically on invocation.</li>
+                  <li>Point scripts at <code>dist/manifest.json</code> for structured option discovery.</li>
+                </ol>
+                <div class="code-box">
+                  <pre><code>git clone https://github.com/howlcipher/howldesign.git ~/.codex/skills/howldesign</code></pre>
+                  <button type="button" class="mini-copy-btn" data-copy-text="git clone https://github.com/howlcipher/howldesign.git ~/.codex/skills/howldesign">Copy</button>
+                </div>
+              </article>
+              <article class="install-card">
+                <h3>Codex Repo-Local Discovery</h3>
+                <ol>
+                  <li>Clone into <code>.agents/skills/howldesign</code> at your repo root.</li>
+                  <li>Reference <code>.agents/skills/howldesign/AGENTS.md</code> from your root <code>AGENTS.md</code>.</li>
+                </ol>
+                <div class="code-box">
+                  <pre><code>git clone https://github.com/howlcipher/howldesign.git .agents/skills/howldesign</code></pre>
+                  <button type="button" class="mini-copy-btn" data-copy-text="git clone https://github.com/howlcipher/howldesign.git .agents/skills/howldesign">Copy</button>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div id="panel-agy" class="tab-panel" role="tabpanel" aria-labelledby="tab-agy" hidden>
+            <div class="platform-grid">
+              <article class="install-card">
+                <h3>AGY (Antigravity) Workspace Discovery</h3>
+                <ol>
+                  <li>Clone into <code>.agents/skills/howldesign</code> at your repository root.</li>
+                  <li>AGY discovers <code>SKILL.md</code> progressively without bloating default context.</li>
+                  <li>Mention <code>howldesign</code> when requesting banners, slides, or thumbnails.</li>
+                </ol>
+                <div class="code-box">
+                  <pre><code>git clone https://github.com/howlcipher/howldesign.git .agents/skills/howldesign</code></pre>
+                  <button type="button" class="mini-copy-btn" data-copy-text="git clone https://github.com/howlcipher/howldesign.git .agents/skills/howldesign">Copy</button>
+                </div>
+              </article>
+              <article class="install-card">
+                <h3>AGY Global Config Install</h3>
+                <ol>
+                  <li>Link globally under <code>~/.agents/skills/howldesign</code> or <code>~/.gemini/config/</code>.</li>
+                  <li>Works alongside <code>GEMINI.md</code> and <code>AGENTS.md</code> hierarchy rules.</li>
+                </ol>
+                <div class="code-box">
+                  <pre><code>git clone https://github.com/howlcipher/howldesign.git ~/.agents/skills/howldesign</code></pre>
+                  <button type="button" class="mini-copy-btn" data-copy-text="git clone https://github.com/howlcipher/howldesign.git ~/.agents/skills/howldesign">Copy</button>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div id="panel-go" class="tab-panel" role="tabpanel" aria-labelledby="tab-go" hidden>
+            <div class="platform-grid">
+              <article class="install-card">
+                <h3>Fetch Manifest (Go &amp; CLI Routers)</h3>
+                <ol>
+                  <li>Download <code>manifest.json</code> locally or fetch the live GitHub Pages URL.</li>
+                  <li>Discover styles, targets, safe zones, palettes, and SHA-256 bundle hashes cleanly.</li>
+                  <li>Inspect targets quickly from any shell with <code>curl</code> and <code>jq</code>.</li>
+                </ol>
+                <div class="panel-action-row">
+                  <a class="inline-download" href="./assets/manifest.json" download="manifest.json">Download manifest.json</a>
+                  <button type="button" class="mini-copy-btn" data-copy-text="https://howlcipher.github.io/howldesign/assets/manifest.json">Copy URL</button>
+                </div>
+                <div class="code-box">
+                  <pre><code>curl -fsSL https://howlcipher.github.io/howldesign/assets/manifest.json | jq '.targets[] | "\(.id): \(.aspect_ratio)"'</code></pre>
+                  <button type="button" class="mini-copy-btn" data-copy-text="curl -fsSL https://howlcipher.github.io/howldesign/assets/manifest.json | jq '.targets[] | &quot;\(.id): \(.aspect_ratio)&quot;'">Copy</button>
+                </div>
+              </article>
+              <article class="install-card">
+                <h3>Go <code>encoding/json</code> Starter</h3>
+                <div class="code-box">
+                  <pre><code>resp, err := http.Get("https://howlcipher.github.io/howldesign/assets/manifest.json")
+if err != nil {
+	return err
+}
+defer resp.Body.Close()
+
+var m struct {
+	Name    string `json:"name"`
+	Version string `json:"version"`
+	Styles  []struct{ ID string `json:"id"` } `json:"styles"`
+	Targets []struct{ ID string `json:"id"` } `json:"targets"`
+}
+return json.NewDecoder(resp.Body).Decode(&amp;m)</code></pre>
+                  <button type="button" class="mini-copy-btn" data-copy-text='resp, err := http.Get("https://howlcipher.github.io/howldesign/assets/manifest.json")&#10;if err != nil {&#10;&#9;return err&#10;}&#10;defer resp.Body.Close()&#10;&#10;var m struct {&#10;&#9;Name    string `json:"name"`&#10;&#9;Version string `json:"version"`&#10;&#9;Styles  []struct{ ID string `json:"id"` } `json:"styles"`&#10;&#9;Targets []struct{ ID string `json:"id"` } `json:"targets"`&#10;}&#10;return json.NewDecoder(resp.Body).Decode(&amp;m)'>Copy Go</button>
                 </div>
               </article>
             </div>
@@ -252,11 +605,10 @@
     <section id="linter" class="section section-alt">
       <div class="container">
         <div class="section-header">
-          <p class="section-tag">SECTION 02</p>
-          <h2>Interactive Before / After Prompt Linter</h2>
+          <p class="section-tag">SECTION 03</p>
+          <h2>Before / After Prompt Linter</h2>
           <p class="section-lead">
-            Inspect how <code>howldesign</code> turns vague, clickbait image prompts into disciplined specifications
-            with exact hex palettes, zero embedded text, and protected UI safe zones.
+            Compare three classic slop requests side-by-side with their linted <code>howldesign</code> outputs.
           </p>
         </div>
 
@@ -312,11 +664,11 @@
     <section id="system" class="section">
       <div class="container">
         <div class="section-header">
-          <p class="section-tag">SECTION 03</p>
+          <p class="section-tag">SECTION 04</p>
           <h2>Visual System Index</h2>
           <p class="section-lead">
-            Every option below is indexed deterministically inside <code>dist/manifest.json</code>
-            for Go binaries, CLI tools, and agent routers.
+            Every option below is indexed deterministically inside <code>dist/manifest.json</code> and
+            <code>docs/assets/manifest.json</code> for Go binaries, CLI tools, and agent routers.
           </p>
         </div>
 
@@ -463,11 +815,13 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p><strong>howldesign</strong> &middot; Swiss Blueprint palette (#F4F1EA / #14213D / #B83227) &middot; Zero frameworks, zero gradients.</p>
+      <p><strong>howldesign</strong> &middot; Swiss Blueprint (#F4F1EA / #14213D / #B83227) &middot; Zero frameworks, zero gradients.</p>
       <div class="footer-links">
         <a href="https://github.com/howlcipher/howldesign" target="_blank" rel="noopener noreferrer">Repository</a>
         <a href="./assets/howldesign-portable.md">Portable .md</a>
         <a href="./assets/howldesign-compact.md">Compact .md</a>
+        <a href="./assets/manifest.json">manifest.json</a>
+        <a href="https://github.com/howlcipher/howldesign/archive/refs/heads/main.zip">Repo .zip</a>
       </div>
     </div>
   </footer>

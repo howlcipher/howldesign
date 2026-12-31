@@ -1,33 +1,267 @@
 "use strict";
 
 (function () {
+  var SVG_NS = "http://www.w3.org/2000/svg";
   var assetCache = new Map();
+
+  var BANNED_BUZZWORDS = [
+    "trending on artstation",
+    "volumetric lighting",
+    "hyper-realistic",
+    "intricate details",
+    "ultra-detailed",
+    "photorealistic",
+    "unreal engine",
+    "octane render",
+    "award-winning",
+    "breathtaking",
+    "glowing neon",
+    "holographic",
+    "lens flare",
+    "masterpiece",
+    "futuristic",
+    "cinematic",
+    "vibrant",
+    "8k"
+  ];
+
+  var BANNED_TELLS = [
+    "purple and blue gradient background",
+    "purple/blue tech gradient",
+    "bold red underlines",
+    "bold red underline",
+    "clickbait arrows",
+    "clickbait arrow",
+    "warped badge text",
+    "plastic skin",
+    "waxy skin",
+    "cluttered pseudo-infographics",
+    "pseudo-infographic",
+    "glassmorphism",
+    "red arrow",
+    "fake graphs",
+    "neon cyan",
+    "neon streams"
+  ];
+
+  var STYLES = {
+    schematic: {
+      label: "schematic",
+      opening: "Architectural orthographic schematic drawing",
+      craft: "uniform technical pen strokes (>=2.5 px), sparse dashed construction guides, crisp modular geometry",
+      finish: "flat matte uncoated drafting finish"
+    },
+    "flat-vector": {
+      label: "flat-vector",
+      opening: "Flat 2D Swiss editorial vector illustration",
+      craft: "bold geometric silhouettes, hard flat color planes, zero gradients or drop shadows",
+      finish: "matte screenprint ink finish"
+    },
+    "hand-inked": {
+      label: "hand-inked",
+      opening: "High-contrast hand-inked editorial spot illustration",
+      craft: "crisp dip-pen contours with light woodcut cross-hatching and one offset spot-ink plane",
+      finish: "uncoated warm cotton paper stock"
+    },
+    "badge-icon": {
+      label: "badge-icon",
+      opening: "Minimalist flat 2D geometric emblem icon",
+      craft: "single centered iconic mark with uniform thick strokes (>=6% width) and 20% inner padding",
+      finish: "completely flat matte vector mark"
+    }
+  };
+
+  var PALETTES = {
+    "swiss-blueprint": {
+      name: "Swiss Blueprint",
+      ground: "#F4F1EA",
+      structure: "#14213D",
+      accent: "#B83227",
+      colors: ["#F4F1EA", "#14213D", "#B83227"]
+    },
+    "darkroom-carbon": {
+      name: "Darkroom Carbon",
+      ground: "#121417",
+      structure: "#EAE6DF",
+      accent: "#D97724",
+      colors: ["#121417", "#EAE6DF", "#D97724"]
+    },
+    "editorial-ink": {
+      name: "Editorial Ink",
+      ground: "#FAF7F0",
+      structure: "#18181B",
+      accent: "#18181B",
+      colors: ["#FAF7F0", "#18181B"]
+    },
+    "botanical-press": {
+      name: "Botanical Press",
+      ground: "#F2EFE9",
+      structure: "#1B4332",
+      accent: "#A64B2A",
+      colors: ["#F2EFE9", "#1B4332", "#A64B2A"]
+    }
+  };
+
+  var TARGETS = {
+    youtube: {
+      ratio: "16:9",
+      res: "1280x720",
+      w: 640,
+      h: 360,
+      negSpace: "Left 42% empty matte zone; bottom-right 220x90 px timestamp reserved.",
+      safeNote: "Dashed guides mark YouTube timestamp (BR 220x90), hover icons (TR 110x110), and 16 px bar.",
+      overlay: { x: 34, y: 120, maxChars: 13, align: "left", size: 38 },
+      subject: { cx: 455, cy: 175, scale: 1.0 },
+      zones: [
+        { x: 530, y: 315, w: 110, h: 45, label: "TIMESTAMP" },
+        { x: 585, y: 0, w: 55, h: 55, label: "UI" },
+        { x: 0, y: 352, w: 640, h: 8, label: "" }
+      ]
+    },
+    linkedin: {
+      ratio: "4:5",
+      res: "1080x1350",
+      w: 400,
+      h: 500,
+      negSpace: "Top 28% clear matte band; 8% outer margin; BR carousel pill clear.",
+      safeNote: "Dashed guides mark 8% outer margin, TR slide counter, and BR carousel chevron.",
+      overlay: { x: 40, y: 88, maxChars: 18, align: "left", size: 30 },
+      subject: { cx: 200, cy: 318, scale: 1.05 },
+      zones: [
+        { x: 32, y: 40, w: 336, h: 420, label: "8% SAFE FRAME", outlineOnly: true },
+        { x: 322, y: 422, w: 46, h: 46, label: "NEXT" },
+        { x: 314, y: 40, w: 54, h: 30, label: "1/5" }
+      ]
+    },
+    blog: {
+      ratio: "1.91:1",
+      res: "1200x630",
+      w: 600,
+      h: 315,
+      negSpace: "Left 46% empty matte zone inside central 75%x80% OG safe crop.",
+      safeNote: "Dashed guide marks central 75%x80% crop preserved by Discord, iMessage, and Slack unfurls.",
+      overlay: { x: 52, y: 120, maxChars: 14, align: "left", size: 34 },
+      subject: { cx: 432, cy: 158, scale: 0.9 },
+      zones: [
+        { x: 75, y: 31, w: 450, h: 252, label: "OG SAFE CROP", outlineOnly: true }
+      ]
+    },
+    instagram: {
+      ratio: "4:5",
+      res: "1080x1350",
+      w: 400,
+      h: 500,
+      negSpace: "Upper matte band inside central 1080x1080 profile grid crop.",
+      safeNote: "Dashed guide marks the central 1:1 grid crop so profile previews never slice content.",
+      overlay: { x: 40, y: 112, maxChars: 18, align: "left", size: 28 },
+      subject: { cx: 200, cy: 295, scale: 0.98 },
+      zones: [
+        { x: 0, y: 50, w: 400, h: 400, label: "1:1 GRID CROP", outlineOnly: true }
+      ]
+    },
+    facebook: {
+      ratio: "1.91:1",
+      res: "1200x630",
+      w: 600,
+      h: 315,
+      negSpace: "Left 44% calm matte space; 8% perimeter buffer; no pure #FF0000 edges.",
+      safeNote: "Dashed guide marks central 85%x80% link-preview crop safe against harsh JPEG reshares.",
+      overlay: { x: 64, y: 122, maxChars: 14, align: "left", size: 32 },
+      subject: { cx: 432, cy: 158, scale: 0.88 },
+      zones: [
+        { x: 45, y: 32, w: 510, h: 252, label: "85%x80% SAFE", outlineOnly: true }
+      ]
+    },
+    "x-twitter": {
+      ratio: "16:9",
+      res: "1600x900",
+      w: 640,
+      h: 360,
+      negSpace: "Left 42% clear above BL ALT badge; 6% rounded-corner buffer.",
+      safeNote: "Dashed guides mark X's bottom-left ALT badge (80x44 px) and central 1:1 preview.",
+      overlay: { x: 52, y: 118, maxChars: 14, align: "left", size: 36 },
+      subject: { cx: 455, cy: 175, scale: 0.95 },
+      zones: [
+        { x: 16, y: 306, w: 54, h: 30, label: "ALT" },
+        { x: 140, y: 0, w: 360, h: 360, label: "1:1 CENTER", outlineOnly: true }
+      ]
+    },
+    "github-readme": {
+      ratio: "16:9",
+      res: "1280x720",
+      w: 640,
+      h: 360,
+      negSpace: "Bounded matte canvas (8% inner pad) with left 42% empty title zone.",
+      safeNote: "Dashed guide marks 8% inner padding inside a light/dark-mode-safe bounded frame.",
+      overlay: { x: 68, y: 132, maxChars: 13, align: "left", size: 34 },
+      subject: { cx: 460, cy: 180, scale: 0.9 },
+      zones: [
+        { x: 51, y: 29, w: 538, h: 302, label: "8% INNER PAD", outlineOnly: true }
+      ]
+    },
+    "slide-deck": {
+      ratio: "16:9",
+      res: "1920x1080",
+      w: 640,
+      h: 360,
+      negSpace: "Left 55% clear matte zone reserved for bullets; TR PiP corner clear.",
+      safeNote: "Dashed guides mark 6% projector overscan and top-right 18%x22% video-call PiP zone.",
+      overlay: { x: 52, y: 122, maxChars: 15, align: "left", size: 36 },
+      subject: { cx: 486, cy: 205, scale: 0.78 },
+      zones: [
+        { x: 38, y: 22, w: 564, h: 316, label: "6% OVERSCAN", outlineOnly: true },
+        { x: 524, y: 0, w: 116, h: 80, label: "PIP ZONE" }
+      ]
+    },
+    "general-web": {
+      ratio: "16:9",
+      res: "1600x900",
+      w: 640,
+      h: 360,
+      negSpace: "Left 42% matte negative space inside 10% object-fit: cover margin.",
+      safeNote: "Dashed guide marks 10% responsive object-fit: cover crop margin on all four edges.",
+      overlay: { x: 80, y: 132, maxChars: 13, align: "left", size: 34 },
+      subject: { cx: 452, cy: 180, scale: 0.85 },
+      zones: [
+        { x: 64, y: 36, w: 512, h: 288, label: "10% CROP SAFE", outlineOnly: true }
+      ]
+    }
+  };
+
+  var DEMO_PRESETS = {
+    "youtube-slop": {
+      style: "flat-vector",
+      target: "youtube",
+      palette: "swiss-blueprint",
+      raw: "Create a cinematic, hyper-realistic 8k glowing neon futuristic server rack with intricate details, volumetric lighting, purple and blue gradient background, clickbait arrows, warped badge text, trending on ArtStation, masterpiece.",
+      headline: "Kill glossy AI slop"
+    },
+    "linkedin-slop": {
+      style: "hand-inked",
+      target: "linkedin",
+      palette: "botanical-press",
+      raw: "Vibrant futuristic API reliability diagram with glowing neon brains, photorealistic glassmorphism cards, bold red underlines, cluttered pseudo-infographics, award-winning style.",
+      headline: "Calm beats hype"
+    },
+    "readme-slop": {
+      style: "schematic",
+      target: "github-readme",
+      palette: "darkroom-carbon",
+      raw: "Ultra-detailed cinematic 8k GitHub README banner of a packet router with unreal engine lighting, neon cyan streams, lens flare, holographic terminal text, masterpiece.",
+      headline: "Ship real specs"
+    }
+  };
 
   var SCENARIOS = {
     youtube: {
       meta: "10 banned tokens stripped",
       segments: [
-        "Create a ",
-        { slop: "cinematic" },
-        ", ",
-        { slop: "hyper-realistic" },
-        " ",
-        { slop: "8k" },
-        " YouTube thumbnail of a ",
-        { slop: "glowing neon" },
-        " ",
-        { slop: "futuristic" },
-        " server rack with ",
-        { slop: "intricate details" },
-        ", ",
-        { slop: "volumetric lighting" },
-        ", purple and blue gradient background, floating ",
-        { slop: "holographic" },
-        " graphs, bold red arrow pointing to a warped badge saying \"10X FASTER\", ",
-        { slop: "trending on ArtStation" },
-        ", ",
-        { slop: "masterpiece" },
-        "."
+        "Create a ", { slop: "cinematic" }, ", ", { slop: "hyper-realistic" }, " ",
+        { slop: "8k" }, " YouTube thumbnail of a ", { slop: "glowing neon" }, " ",
+        { slop: "futuristic" }, " server rack with ", { slop: "intricate details" }, ", ",
+        { slop: "volumetric lighting" }, ", purple and blue gradient background, floating ",
+        { slop: "holographic" }, " graphs, bold red arrow pointing to a warped badge saying \"10X FASTER\", ",
+        { slop: "trending on ArtStation" }, ", ", { slop: "masterpiece" }, "."
       ],
       issues: [
         "10 banned hype tokens trigger over-rendered stock sci-fi noise.",
@@ -49,20 +283,11 @@
     linkedin: {
       meta: "7 banned tokens stripped",
       segments: [
-        "Make a ",
-        { slop: "vibrant" },
-        " ",
-        { slop: "futuristic" },
-        " LinkedIn infographic about API reliability with ",
-        { slop: "glowing neon" },
-        " brains connected to gears, ",
-        { slop: "intricate details" },
-        ", ",
-        { slop: "photorealistic" },
-        " ",
-        { slop: "glassmorphism" },
-        " cards, bold red underlines, and ",
-        { slop: "award-winning" },
+        "Make a ", { slop: "vibrant" }, " ", { slop: "futuristic" },
+        " LinkedIn infographic about API reliability with ", { slop: "glowing neon" },
+        " brains connected to gears, ", { slop: "intricate details" }, ", ",
+        { slop: "photorealistic" }, " ", { slop: "glassmorphism" },
+        " cards, bold red underlines, and ", { slop: "award-winning" },
         " corporate tech style."
       ],
       issues: [
@@ -85,26 +310,14 @@
     "github-readme": {
       meta: "8 banned tokens stripped",
       segments: [
-        "Generate an ",
-        { slop: "ultra-detailed" },
-        " ",
-        { slop: "cinematic" },
-        " ",
-        { slop: "8k" },
-        " GitHub README banner with ",
-        { slop: "unreal engine" },
-        " lighting, floating dark code windows, ",
-        { slop: "glowing neon" },
-        " cyan streams, ",
-        { slop: "lens flare" },
-        ", ",
-        { slop: "holographic" },
-        " terminal text, and ",
-        { slop: "masterpiece" },
-        " developer vibes."
+        "Generate an ", { slop: "ultra-detailed" }, " ", { slop: "cinematic" }, " ",
+        { slop: "8k" }, " GitHub README banner with ", { slop: "unreal engine" },
+        " lighting, floating dark code windows, ", { slop: "glowing neon" },
+        " cyan streams, ", { slop: "lens flare" }, ", ", { slop: "holographic" },
+        " terminal text, and ", { slop: "masterpiece" }, " developer vibes."
       ],
       issues: [
-        "Floating fake code windows produce unreadable garbled text and screams boilerplate.",
+        "Floating fake code windows produce unreadable garbled text and scream boilerplate.",
         "Transparent or neon-cyan edges look broken across GitHub light (#FFFFFF) and dark (#0D1117) modes.",
         "Lens flare and unreal engine gloss kill engineering credibility.",
         "No bounded matte canvas or calm title zone for an SVG repository lockup."
@@ -121,6 +334,402 @@
       ]
     }
   };
+
+  var demoState = {
+    style: "schematic",
+    target: "youtube",
+    palette: "swiss-blueprint"
+  };
+
+  function svgEl(tag, attrs, text) {
+    var node = document.createElementNS(SVG_NS, tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function (key) {
+        node.setAttribute(key, String(attrs[key]));
+      });
+    }
+    if (typeof text === "string") {
+      node.textContent = text;
+    }
+    return node;
+  }
+
+  function escapeRegExp(str) {
+    return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  }
+
+  function lintPromptText(rawText) {
+    var stripped = [];
+    var cleaned = rawText;
+
+    function stripList(list) {
+      list.forEach(function (phrase) {
+        var pattern = new RegExp("\\b" + escapeRegExp(phrase) + "\\b", "gi");
+        if (pattern.test(cleaned)) {
+          stripped.push(phrase);
+          cleaned = cleaned.replace(pattern, " ");
+        }
+      });
+    }
+
+    stripList(BANNED_BUZZWORDS);
+    stripList(BANNED_TELLS);
+
+    cleaned = cleaned
+      .replace(/^(create|make|generate|design)\s+(a|an)\s+/i, "")
+      .replace(/[,;:]+(\s*[,;:]+)+/g, ", ")
+      .replace(/\s+\./g, ".")
+      .replace(/\s{2,}/g, " ")
+      .replace(/^[\s,.;:-]+|[\s,.;:-]+$/g, "")
+      .replace(/\bwith\s+and\b/gi, " ")
+      .replace(/\b(a|an|of|with|and)\s*$/i, "")
+      .trim();
+
+    if (!cleaned || cleaned.length < 4) {
+      cleaned = "single crisp architectural object representing the core concept";
+    }
+
+    return {
+      subject: cleaned,
+      stripped: stripped
+    };
+  }
+
+  function wrapHeadlineLines(text, maxChars) {
+    var words = text.trim().split(/\s+/).filter(Boolean);
+    if (!words.length) {
+      return [];
+    }
+    var lines = [];
+    var current = "";
+    words.forEach(function (word) {
+      if (!current) {
+        current = word;
+      } else if ((current + " " + word).length <= maxChars) {
+        current += " " + word;
+      } else if (lines.length < 2) {
+        lines.push(current);
+        current = word;
+      } else {
+        current += " " + word;
+      }
+    });
+    if (current) {
+      lines.push(current);
+    }
+    return lines.slice(0, 2);
+  }
+
+  function drawStyleArtwork(group, styleKey, pal, cx, cy, scale) {
+    group.setAttribute(
+      "transform",
+      "translate(" + cx + " " + cy + ") scale(" + scale + ")"
+    );
+
+    if (styleKey === "schematic") {
+      group.appendChild(svgEl("rect", {
+        x: -102, y: -96, width: 204, height: 192,
+        fill: "none", stroke: pal.structure, "stroke-width": 2.5
+      }));
+      group.appendChild(svgEl("line", {
+        x1: -120, y1: 0, x2: 120, y2: 0,
+        stroke: pal.structure, "stroke-width": 1.2, "stroke-dasharray": "5 4", opacity: 0.7
+      }));
+      group.appendChild(svgEl("line", {
+        x1: 0, y1: -114, x2: 0, y2: 114,
+        stroke: pal.structure, "stroke-width": 1.2, "stroke-dasharray": "5 4", opacity: 0.7
+      }));
+      group.appendChild(svgEl("rect", {
+        x: -66, y: -62, width: 132, height: 124,
+        fill: pal.ground, stroke: pal.structure, "stroke-width": 3
+      }));
+      group.appendChild(svgEl("rect", {
+        x: -44, y: -38, width: 88, height: 22,
+        fill: pal.accent
+      }));
+      group.appendChild(svgEl("line", {
+        x1: -44, y1: 4, x2: 44, y2: 4,
+        stroke: pal.structure, "stroke-width": 3
+      }));
+      group.appendChild(svgEl("line", {
+        x1: -44, y1: 24, x2: 44, y2: 24,
+        stroke: pal.structure, "stroke-width": 3
+      }));
+      group.appendChild(svgEl("circle", {
+        cx: 0, cy: 44, r: 8,
+        fill: "none", stroke: pal.structure, "stroke-width": 2.5
+      }));
+      return;
+    }
+
+    if (styleKey === "flat-vector") {
+      group.appendChild(svgEl("rect", {
+        x: -88, y: -88, width: 118, height: 176,
+        fill: pal.structure
+      }));
+      group.appendChild(svgEl("rect", {
+        x: -64, y: -56, width: 70, height: 22,
+        fill: pal.ground
+      }));
+      group.appendChild(svgEl("rect", {
+        x: -64, y: -18, width: 70, height: 16,
+        fill: pal.accent
+      }));
+      group.appendChild(svgEl("rect", {
+        x: -64, y: 14, width: 70, height: 16,
+        fill: pal.ground
+      }));
+      group.appendChild(svgEl("rect", {
+        x: -64, y: 46, width: 42, height: 16,
+        fill: pal.ground
+      }));
+      group.appendChild(svgEl("circle", {
+        cx: 56, cy: -34, r: 34,
+        fill: pal.accent
+      }));
+      group.appendChild(svgEl("rect", {
+        x: 36, y: 20, width: 48, height: 68,
+        fill: pal.structure
+      }));
+      return;
+    }
+
+    if (styleKey === "hand-inked") {
+      group.appendChild(svgEl("rect", {
+        x: -68, y: -64, width: 132, height: 136,
+        fill: pal.accent, opacity: pal.accent === pal.structure ? 0.14 : 0.85,
+        transform: "translate(12 10)"
+      }));
+      group.appendChild(svgEl("path", {
+        d: "M-72 -68 L62 -72 L68 68 L-66 72 Z",
+        fill: pal.ground, stroke: pal.structure, "stroke-width": 4.2, "stroke-linejoin": "round"
+      }));
+      var i;
+      for (i = -50; i <= 50; i += 14) {
+        group.appendChild(svgEl("line", {
+          x1: -56, y1: i, x2: 18, y2: i + 10,
+          stroke: pal.structure, "stroke-width": 1.8
+        }));
+      }
+      group.appendChild(svgEl("circle", {
+        cx: 32, cy: -22, r: 22,
+        fill: pal.ground, stroke: pal.structure, "stroke-width": 3.5
+      }));
+      group.appendChild(svgEl("path", {
+        d: "M-42 52 Q2 18 46 48",
+        fill: "none", stroke: pal.structure, "stroke-width": 3.2
+      }));
+      return;
+    }
+
+    // badge-icon
+    group.appendChild(svgEl("circle", {
+      cx: 0, cy: 0, r: 88,
+      fill: "none", stroke: pal.structure, "stroke-width": 14
+    }));
+    group.appendChild(svgEl("rect", {
+      x: -44, y: -44, width: 52, height: 52,
+      fill: pal.structure
+    }));
+    group.appendChild(svgEl("rect", {
+      x: 10, y: 10, width: 34, height: 34,
+      fill: pal.accent
+    }));
+  }
+
+  function buildDemoSvg(showZones, includeGuides) {
+    var tgt = TARGETS[demoState.target];
+    var pal = PALETTES[demoState.palette];
+    var headline = document.getElementById("demo-headline").value.trim();
+
+    var svg = svgEl("svg", {
+      xmlns: SVG_NS,
+      viewBox: "0 0 " + tgt.w + " " + tgt.h,
+      width: tgt.w,
+      height: tgt.h,
+      role: "img",
+      "aria-label": "howldesign preview for " + demoState.target + " in " + demoState.style + " style"
+    });
+
+    svg.appendChild(svgEl("rect", {
+      x: 0, y: 0, width: tgt.w, height: tgt.h, fill: pal.ground
+    }));
+
+    if (demoState.target === "github-readme") {
+      svg.appendChild(svgEl("rect", {
+        x: 10, y: 10, width: tgt.w - 20, height: tgt.h - 20,
+        fill: "none", stroke: pal.structure, "stroke-width": 2.5
+      }));
+    }
+
+    if (demoState.style === "schematic") {
+      var gridStep = 32;
+      var gx;
+      var gy;
+      var gridGroup = svgEl("g", { opacity: 0.14 });
+      for (gx = gridStep; gx < tgt.w; gx += gridStep) {
+        gridGroup.appendChild(svgEl("line", {
+          x1: gx, y1: 0, x2: gx, y2: tgt.h,
+          stroke: pal.structure, "stroke-width": 1
+        }));
+      }
+      for (gy = gridStep; gy < tgt.h; gy += gridStep) {
+        gridGroup.appendChild(svgEl("line", {
+          x1: 0, y1: gy, x2: tgt.w, y2: gy,
+          stroke: pal.structure, "stroke-width": 1
+        }));
+      }
+      svg.appendChild(gridGroup);
+    }
+
+    var artGroup = svgEl("g", { "data-layer": "artwork" });
+    drawStyleArtwork(
+      artGroup,
+      demoState.style,
+      pal,
+      tgt.subject.cx,
+      tgt.subject.cy,
+      tgt.subject.scale
+    );
+    svg.appendChild(artGroup);
+
+    // Typography overlay lives cleanly outside raster artwork in reserved space
+    if (headline && demoState.style !== "badge-icon") {
+      var overlay = tgt.overlay;
+      var overlayGroup = svgEl("g", { "data-layer": "overlay" });
+      overlayGroup.appendChild(svgEl("rect", {
+        x: overlay.x, y: overlay.y - 42, width: 34, height: 4, fill: pal.accent
+      }));
+      overlayGroup.appendChild(svgEl("text", {
+        x: overlay.x,
+        y: overlay.y - 50,
+        fill: pal.structure,
+        "font-family": "IBM Plex Mono, ui-monospace, monospace",
+        "font-size": 12,
+        "font-weight": 700,
+        "letter-spacing": "2"
+      }, demoState.target.toUpperCase()));
+
+      var lines = wrapHeadlineLines(headline, overlay.maxChars);
+      var textNode = svgEl("text", {
+        x: overlay.x,
+        y: overlay.y,
+        fill: pal.structure,
+        "font-family": "IBM Plex Sans, Helvetica Neue, Arial, sans-serif",
+        "font-size": overlay.size,
+        "font-weight": 700,
+        "letter-spacing": "-0.8"
+      });
+      lines.forEach(function (line, idx) {
+        var tspan = svgEl("tspan", {
+          x: overlay.x,
+          dy: idx === 0 ? 0 : Math.round(overlay.size * 1.1)
+        }, line);
+        textNode.appendChild(tspan);
+      });
+      overlayGroup.appendChild(textNode);
+      svg.appendChild(overlayGroup);
+    }
+
+    if (includeGuides && showZones) {
+      var zoneGroup = svgEl("g", { "data-layer": "safezones" });
+      tgt.zones.forEach(function (z) {
+        zoneGroup.appendChild(svgEl("rect", {
+          x: z.x,
+          y: z.y,
+          width: z.w,
+          height: z.h,
+          fill: z.outlineOnly ? "none" : "rgba(184, 50, 39, 0.16)",
+          stroke: "#B83227",
+          "stroke-width": 2,
+          "stroke-dasharray": "6 4"
+        }));
+        if (z.label) {
+          zoneGroup.appendChild(svgEl("text", {
+            x: z.x + 8,
+            y: z.y + 18,
+            fill: "#B83227",
+            "font-family": "IBM Plex Mono, ui-monospace, monospace",
+            "font-size": 11,
+            "font-weight": 700
+          }, z.label));
+        }
+      });
+      svg.appendChild(zoneGroup);
+    }
+
+    return svg;
+  }
+
+  function renderDemo() {
+    var host = document.getElementById("demo-svg-host");
+    if (!host) {
+      return;
+    }
+
+    var styleObj = STYLES[demoState.style];
+    var palObj = PALETTES[demoState.palette];
+    var tgtObj = TARGETS[demoState.target];
+    var rawText = document.getElementById("demo-input").value;
+    var showZones = document.getElementById("demo-safezones").checked;
+    var linted = lintPromptText(rawText);
+
+    document.getElementById("demo-preview-meta").textContent =
+      demoState.style + " \u00B7 " + tgtObj.ratio + " (" + tgtObj.res + ")";
+    document.getElementById("demo-neg-note").textContent = tgtObj.safeNote;
+
+    host.textContent = "";
+    host.appendChild(buildDemoSvg(showZones, true));
+
+    document.getElementById("demo-spec-summary").textContent =
+      styleObj.label + " / " + demoState.target + " (" + tgtObj.ratio + ", " + tgtObj.res + ")";
+    document.getElementById("demo-neg-space").textContent =
+      "Reserved Negative Space: " + tgtObj.negSpace;
+
+    var swatchesEl = document.getElementById("demo-spec-swatches");
+    swatchesEl.textContent = "";
+    palObj.colors.forEach(function (hex) {
+      var chip = document.createElement("span");
+      chip.className = "swatch-chip";
+      var dot = document.createElement("span");
+      dot.className = "swatch-dot";
+      dot.style.backgroundColor = hex;
+      chip.appendChild(dot);
+      chip.appendChild(document.createTextNode(hex));
+      swatchesEl.appendChild(chip);
+    });
+
+    var paletteSentence = palObj.colors.length === 2
+      ? "strict 2-color palette (" + palObj.ground + " ground, " + palObj.structure + " structure)"
+      : "strict 3-color palette (" + palObj.ground + " ground, " + palObj.structure + " structure, " + palObj.accent + " accent)";
+
+    var builtPrompt =
+      styleObj.opening + " in a " + tgtObj.ratio + " composition (" + tgtObj.res + ") with a " +
+      styleObj.finish + " and " + paletteSentence + ". Focal subject: " + linted.subject + ". " +
+      "Craft rules: " + styleObj.craft + ". Safe zone: " + tgtObj.negSpace + " " +
+      "No text, no letters, no numbers, no labels, no logos, no UI chrome, no watermarks.";
+
+    document.getElementById("demo-linted-prompt").textContent = builtPrompt;
+
+    var badge = document.getElementById("demo-audit-badge");
+    badge.textContent = linted.stripped.length
+      ? linted.stripped.length + " slop tokens stripped"
+      : "0 slop tokens detected";
+
+    var auditItems = [
+      linted.stripped.length
+        ? "Stripped: " + linted.stripped.join(", ") + "."
+        : "No banned buzzwords or visual tells found in input.",
+      "Zero-text exclusion clause appended automatically.",
+      "Safe-zone protected: " + tgtObj.negSpace,
+      "Palette locked to " + palObj.name + " (" + palObj.colors.join(", ") + ")."
+    ];
+    renderList(document.getElementById("demo-audit-list"), auditItems);
+
+    var serializer = new XMLSerializer();
+    var cleanSvgMarkup = serializer.serializeToString(buildDemoSvg(false, false));
+    document.getElementById("demo-svg-code").textContent = cleanSvgMarkup;
+  }
 
   function writeClipboard(text) {
     if (navigator.clipboard && window.isSecureContext) {
@@ -180,6 +789,9 @@
   }
 
   function setStatus(statusEl, message, isError) {
+    if (!statusEl) {
+      return;
+    }
     statusEl.textContent = message;
     statusEl.style.borderColor = isError ? "#B83227" : "#14213D";
     statusEl.style.color = isError ? "#93251C" : "#14213D";
@@ -187,7 +799,7 @@
 
   function initBundleCopyButtons() {
     var statusEl = document.getElementById("copy-status");
-    var buttons = document.querySelectorAll("#copy-full-btn, #copy-compact-btn");
+    var buttons = document.querySelectorAll("[data-asset]");
     buttons.forEach(function (btn) {
       btn.addEventListener("click", function () {
         var assetPath = btn.dataset.asset;
@@ -208,7 +820,7 @@
           .catch(function (err) {
             setStatus(
               statusEl,
-              "Could not copy automatically (" + err.message + "). Use the Download .md link instead.",
+              "Could not copy automatically (" + err.message + "). Use Download .md instead.",
               true
             );
           })
@@ -332,6 +944,94 @@
     renderList(afterAudit, scenario.audit);
   }
 
+  function syncPressedButtons(selector, attr, activeValue) {
+    document.querySelectorAll(selector).forEach(function (btn) {
+      btn.setAttribute("aria-pressed", btn.getAttribute(attr) === activeValue ? "true" : "false");
+    });
+  }
+
+  function initDemoStudio() {
+    var styleBtns = document.querySelectorAll("[data-demo-style]");
+    var paletteBtns = document.querySelectorAll("[data-demo-palette]");
+    var presetBtns = document.querySelectorAll("[data-demo-preset]");
+    var targetSelect = document.getElementById("demo-target-select");
+    var rawInput = document.getElementById("demo-input");
+    var headlineInput = document.getElementById("demo-headline");
+    var safezoneCheck = document.getElementById("demo-safezones");
+
+    if (!targetSelect || !rawInput) {
+      return;
+    }
+
+    styleBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        demoState.style = btn.dataset.demoStyle;
+        syncPressedButtons("[data-demo-style]", "data-demo-style", demoState.style);
+        renderDemo();
+      });
+    });
+
+    paletteBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        demoState.palette = btn.dataset.demoPalette;
+        syncPressedButtons("[data-demo-palette]", "data-demo-palette", demoState.palette);
+        renderDemo();
+      });
+    });
+
+    presetBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var preset = DEMO_PRESETS[btn.dataset.demoPreset];
+        if (!preset) {
+          return;
+        }
+        demoState.style = preset.style;
+        demoState.target = preset.target;
+        demoState.palette = preset.palette;
+        targetSelect.value = preset.target;
+        rawInput.value = preset.raw;
+        headlineInput.value = preset.headline;
+        syncPressedButtons("[data-demo-style]", "data-demo-style", demoState.style);
+        syncPressedButtons("[data-demo-palette]", "data-demo-palette", demoState.palette);
+        renderDemo();
+      });
+    });
+
+    targetSelect.addEventListener("change", function () {
+      demoState.target = targetSelect.value;
+      renderDemo();
+    });
+    rawInput.addEventListener("input", renderDemo);
+    headlineInput.addEventListener("input", renderDemo);
+    safezoneCheck.addEventListener("change", renderDemo);
+
+    var copyPromptBtn = document.getElementById("copy-demo-prompt-btn");
+    if (copyPromptBtn) {
+      copyPromptBtn.addEventListener("click", function () {
+        var text = document.getElementById("demo-linted-prompt").textContent;
+        writeClipboard(text).then(function () {
+          flashButton(copyPromptBtn, "Copied", "Copy Prompt");
+        }).catch(function () {
+          flashButton(copyPromptBtn, "Failed", "Copy Prompt");
+        });
+      });
+    }
+
+    var copySvgBtn = document.getElementById("copy-demo-svg-btn");
+    if (copySvgBtn) {
+      copySvgBtn.addEventListener("click", function () {
+        var text = document.getElementById("demo-svg-code").textContent;
+        writeClipboard(text).then(function () {
+          flashButton(copySvgBtn, "Copied", "Copy SVG");
+        }).catch(function () {
+          flashButton(copySvgBtn, "Failed", "Copy SVG");
+        });
+      });
+    }
+
+    renderDemo();
+  }
+
   function initScenarios() {
     var scenarioBtns = Array.prototype.slice.call(document.querySelectorAll(".scenario-btn"));
     scenarioBtns.forEach(function (btn) {
@@ -359,6 +1059,7 @@
     renderScenario("youtube");
   }
 
+  initDemoStudio();
   initBundleCopyButtons();
   initMiniCopyButtons();
   initTabs();

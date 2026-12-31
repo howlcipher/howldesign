@@ -81,6 +81,7 @@ class TestHowlDesignCore(unittest.TestCase):
             "docs/app.js",
             "docs/assets/howldesign-portable.md",
             "docs/assets/howldesign-compact.md",
+            "docs/assets/manifest.json",
             "docs/assets/og-card.png",
             ".github/workflows/build-portable.yml",
         )
@@ -252,7 +253,11 @@ class TestBundlerAndManifest(unittest.TestCase):
     def test_dist_and_docs_assets_are_byte_identical_and_non_empty(
         self,
     ) -> None:
-        for name in ("howldesign-portable.md", "howldesign-compact.md"):
+        for name in (
+            "howldesign-portable.md",
+            "howldesign-compact.md",
+            "manifest.json",
+        ):
             dist_bytes = (REPO_ROOT / "dist" / name).read_bytes()
             docs_bytes = (REPO_ROOT / "docs" / "assets" / name).read_bytes()
             with self.subTest(bundle=name):
@@ -263,6 +268,10 @@ class TestBundlerAndManifest(unittest.TestCase):
         manifest_path = REPO_ROOT / "dist" / "manifest.json"
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         self.assertEqual(manifest["name"], "howldesign")
+        self.assertEqual(
+            manifest["manifest_docs_path"], "docs/assets/manifest.json"
+        )
+        self.assertTrue((REPO_ROOT / manifest["manifest_docs_path"]).is_file())
         self.assertEqual(len(manifest["rules"]), 2)
         self.assertEqual(len(manifest["styles"]), 4)
         self.assertEqual(len(manifest["targets"]), 9)
@@ -314,6 +323,11 @@ class TestBundlerAndManifest(unittest.TestCase):
                 drifted.read_text(encoding="utf-8") + "\nDRIFT\n",
                 encoding="utf-8",
             )
+            drifted_manifest = clone / "docs" / "assets" / "manifest.json"
+            drifted_manifest.write_text(
+                drifted_manifest.read_text(encoding="utf-8") + "\n",
+                encoding="utf-8",
+            )
             fail = subprocess.run(
                 [
                     sys.executable,
@@ -331,6 +345,9 @@ class TestBundlerAndManifest(unittest.TestCase):
             self.assertIn(
                 "stale: docs/assets/howldesign-compact.md", fail.stderr
             )
+            self.assertIn(
+                "stale: docs/assets/manifest.json", fail.stderr
+            )
 
 
 class TestDocsSite(unittest.TestCase):
@@ -344,17 +361,46 @@ class TestDocsSite(unittest.TestCase):
         og_image = (
             "https://howlcipher.github.io/howldesign/assets/og-card.png"
         )
+        zip_url = (
+            "https://github.com/howlcipher/howldesign/"
+            "archive/refs/heads/main.zip"
+        )
         self.assertIn("./assets/howldesign-portable.md", html)
         self.assertIn("./assets/howldesign-compact.md", html)
+        self.assertIn("./assets/manifest.json", html)
+        self.assertIn(zip_url, html)
         self.assertIn(f'property="og:url" content="{og_url}"', html)
         self.assertIn(f'property="og:image" content="{og_image}"', html)
         self.assertIn(f'name="twitter:image" content="{og_image}"', html)
         og_path = REPO_ROOT / "docs" / "assets" / "og-card.png"
         self.assertTrue(og_path.is_file())
         self.assertGreater(og_path.stat().st_size, 0)
-        self.assertIn('id="copy-full-btn"', html)
-        self.assertIn('id="copy-compact-btn"', html)
-        self.assertIn('id="copy-status"', html)
+        for element_id in (
+            "demo",
+            "demo-style-group",
+            "demo-target-select",
+            "demo-palette-group",
+            "demo-input",
+            "demo-svg-host",
+            "copy-full-btn",
+            "copy-compact-btn",
+            "copy-status",
+        ):
+            with self.subTest(element_id=element_id):
+                self.assertIn(f'id="{element_id}"', html)
+        for platform in (
+            "chatgpt",
+            "claude",
+            "gemini",
+            "claude-code",
+            "opencode",
+            "codex",
+            "agy",
+            "go",
+        ):
+            with self.subTest(platform=platform):
+                self.assertIn(f'id="tab-{platform}"', html)
+                self.assertIn(f'id="panel-{platform}"', html)
         self.assertNotRegex(html, r'<script[^>]+src=["\']https?://')
         self.assertNotRegex(
             html, r'<link[^>]+rel=["\']stylesheet["\'][^>]+href=["\']https?://'
@@ -372,6 +418,9 @@ class TestDocsSite(unittest.TestCase):
     ) -> None:
         js = (REPO_ROOT / "docs" / "app.js").read_text(encoding="utf-8")
         self.assertNotIn("innerHTML", js)
+        self.assertIn("createElementNS", js)
+        self.assertIn("lintPromptText", js)
+        self.assertIn("BANNED_BUZZWORDS", js)
         self.assertIn("navigator.clipboard", js)
         self.assertIn("execCommand", js)
         self.assertIn("ArrowRight", js)
