@@ -1,0 +1,50 @@
+name: Build Portable Bundles
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Rebuild portable bundles and manifest
+        run: python3 scripts/build_portable.py
+
+      - name: Run validation tests
+        run: python3 -B -m unittest discover -s tests -v
+
+      - name: Lint Python scripts and tests
+        run: |
+          python3 -m pip install --upgrade flake8
+          flake8 scripts tests
+
+      - name: Verify dist and docs/assets parity
+        run: python3 scripts/build_portable.py --check
+
+      - name: Commit updated bundles on main
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          if [ -n "$(git status --porcelain dist/ docs/assets/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add dist/ docs/assets/
+            git commit -m "chore(build): rebuild portable bundles and manifest [skip ci]"
+            git push
+          else
+            echo "Bundles and manifest are already up to date."
+          fi

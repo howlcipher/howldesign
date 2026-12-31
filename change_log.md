@@ -1,0 +1,26 @@
+# Changelog
+
+All notable changes to `howldesign` are recorded in this file.
+
+## 1.0.0 (2026-12-30)
+
+Initial release covering all four tracked HowlProject milestones:
+
+### Added
+- **Core skill and rules (`m1_core_skill_and_targets`):**
+  - `SKILL.md` master entrypoint, routing logic, and standardized output format.
+  - `rules/anti-slop.md` with 18 banned hype buzzwords, 6 banned visual AI tells, an 8-point Before vs. After checklist, and worked rewrite example.
+  - `rules/typography.md` enforcing zero embedded text in generated images, negative-space contrast targets, and SVG + HTML/CSS overlay templates.
+  - Four style lanes (`schematic`, `flat-vector`, `hand-inked`, `badge-icon`).
+  - Four curated 2-to-3 color palettes (`swiss-blueprint`, `darkroom-carbon`, `editorial-ink`, `botanical-press`).
+  - Nine strict 4-section target specs (`linkedin`, `youtube`, `blog`, `instagram`, `facebook`, `x-twitter`, `github-readme`, `slide-deck`, `general-web`).
+- **Cross-agent portability and bundler (`m2_portability_and_bundler`):**
+  - `AGENTS.md` universal instructions for Claude Code, OpenCode, Codex, Copilot, and Gemini CLI.
+  - `scripts/build_portable.py` (Python standard library only) compiling `dist/howldesign-portable.md`, `dist/howldesign-compact.md` (under 3,500 chars), `dist/manifest.json`, and byte-identical `docs/assets/` copies with `--check` drift detection.
+- **GitHub Pages site (`m3_github_pages_site`):**
+  - Zero-framework, zero-gradient Swiss Blueprint site (`docs/index.html`, `docs/styles.css`, `docs/app.js`).
+  - One-tap copy buttons fetching from `./assets/`, direct `.md` downloads, keyboard-accessible Mobile vs. Desktop install tabs, interactive Before/After prompt linter across 3 platforms, visual system index, and `docs/assets/og-card.png` preview card.
+- **Docs, CI, and verification (`m4_docs_tests_and_release`):**
+  - `README.md` with install commands, Go `manifest.json` example, usage walkthrough, and GitHub Pages setup steps.
+  - `.github/workflows/build-portable.yml` running bundle generation, unit tests, `flake8`, `--check` parity, and automatic `dist/` + `docs/assets/` sync on push to `main`.
+  - `tests/test_howldesign.py` validating schemas, negative cases, stdlib-only imports, bundle size/parity, manifest integrity, and site constraints.
