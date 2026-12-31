@@ -5,6 +5,7 @@
   "description": "Anti-slop visual design skill for generating disciplined, print-inspired image prompts, target safe-zone specs, and SVG/HTML typography overlays across 9 platforms.",
   "entrypoint": "SKILL.md",
   "agents_file": "AGENTS.md",
+  "manifest_docs_path": "docs/assets/manifest.json",
   "bundles": {
     "portable": {
       "path": "dist/howldesign-portable.md",

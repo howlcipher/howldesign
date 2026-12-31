@@ -4,6 +4,8 @@ A portable, Markdown-first anti-slop visual design skill, prompt-linting workflo
 
 `howldesign` prevents generic, glossy, obviously AI-generated graphics by enforcing concrete rules: zero hype buzzwords, strict 2-to-3 color matte palettes, zero embedded text inside generated images, optional SVG/HTML typography overlays, and exact UI safe-zone specs across nine platforms.
 
+**Live interactive demo & mobile install hub:** https://howlcipher.github.io/howldesign/#demo
+
 ## Repository Structure
 
 ```text
@@ -43,8 +45,9 @@ howldesign/
 │   ├── styles.css
 │   ├── app.js
 │   └── assets/
-│       ├── howldesign-portable.md # Synced copy fetched by the Copy Full Skill button
-│       ├── howldesign-compact.md  # Synced copy fetched by the Copy Compact Skill button
+│       ├── howldesign-portable.md # Synced copy fetched by Copy Full Skill
+│       ├── howldesign-compact.md  # Synced copy fetched by Copy Compact Skill
+│       ├── manifest.json          # Synced copy for direct Go/CLI download
 │       └── og-card.png            # 1200x630 Swiss Blueprint social preview card
 ├── tests/
 │   └── test_howldesign.py         # Automated validation and contract test suite
@@ -85,6 +88,27 @@ howldesign/
 
 ## Installation
 
+Use the mobile-friendly install hub at https://howlcipher.github.io/howldesign/#install for one-tap copy buttons, direct downloads (`howldesign-portable.md`, `howldesign-compact.md`, `manifest.json`, and repo `.zip`), or use the platform commands below:
+
+### ChatGPT (Mobile & Web)
+
+- **Custom Instructions:** Paste `howldesign-compact.md` (under 3,500 characters) into **Settings &rarr; Personalization &rarr; Custom Instructions**.
+- **Custom GPT / Projects:** Upload `howldesign-portable.md` under **Knowledge / Project Files**.
+
+### Claude (Mobile & Web)
+
+- **Claude Projects:** Paste `howldesign-portable.md` (or attach the `.md` file) under **Project Knowledge**.
+- **Single chat:** Paste `howldesign-compact.md` before your request.
+
+### Gemini (Mobile, Web & CLI)
+
+- **Gemini Gems:** Open **Gem Manager &rarr; New Gem** and paste or attach `howldesign-portable.md`.
+- **Gemini CLI:**
+  ```bash
+  git clone https://github.com/howlcipher/howldesign.git ~/.gemini/skills/howldesign
+  ```
+  Reference `SKILL.md` inside `GEMINI.md`.
+
 ### Claude Code
 
 Global install:
@@ -99,32 +123,53 @@ Project symlink (from an existing project directory):
 mkdir -p .claude/skills && ln -s /path/to/howldesign .claude/skills/howldesign
 ```
 
-### OpenCode, Codex, and GitHub Copilot
+Single-file fetch:
+
+```bash
+curl -fsSL https://howlcipher.github.io/howldesign/assets/howldesign-portable.md -o howldesign.md
+```
+
+### OpenCode
+
+Project install:
 
 ```bash
 git clone https://github.com/howlcipher/howldesign.git .agents/skills/howldesign
 ```
 
-Reference `AGENTS.md` and `SKILL.md` in your project instructions.
-
-### Gemini CLI
+Global install:
 
 ```bash
-ln -s "$(pwd)/.agents/skills/howldesign" ~/.gemini/skills/howldesign
+mkdir -p ~/.config/opencode/skills && git clone https://github.com/howlcipher/howldesign.git ~/.config/opencode/skills/howldesign
 ```
 
-Reference `SKILL.md` inside `GEMINI.md` (or load `dist/howldesign-portable.md` directly).
+### Codex
 
-### Mobile & Web Apps (One-Tap Copy)
+Global install:
 
-Open the GitHub Pages site (`docs/index.html`) or grab the synced files directly:
+```bash
+git clone https://github.com/howlcipher/howldesign.git ~/.codex/skills/howldesign
+```
 
-- **Full Skill** (`dist/howldesign-portable.md`): Claude Projects, Gemini Gems, Custom GPT knowledge files.
-- **Compact Skill** (`dist/howldesign-compact.md`, strictly under 3,500 characters): ChatGPT Custom Instructions and tight system prompt boxes.
+Repo-local discovery: clone into `.agents/skills/howldesign` and reference `AGENTS.md`.
 
-### Go & CLI Integration (`dist/manifest.json`)
+### AGY (Antigravity)
 
-External tools discover rules, styles, targets, palettes, and SHA-256 bundle hashes from `dist/manifest.json`:
+Workspace progressive discovery (loaded on demand from `.agents/skills/`):
+
+```bash
+git clone https://github.com/howlcipher/howldesign.git .agents/skills/howldesign
+```
+
+Or global install:
+
+```bash
+git clone https://github.com/howlcipher/howldesign.git ~/.agents/skills/howldesign
+```
+
+### Go & CLI Integration (`manifest.json`)
+
+External tools discover rules, styles, targets, palettes, and SHA-256 bundle hashes from local `dist/manifest.json` or live https://howlcipher.github.io/howldesign/assets/manifest.json:
 
 ```go
 package main

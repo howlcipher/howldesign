@@ -540,6 +540,7 @@ def build_manifest(
         "description": description,
         "entrypoint": "SKILL.md",
         "agents_file": "AGENTS.md",
+        "manifest_docs_path": "docs/assets/manifest.json",
         "bundles": {
             "portable": {
                 "path": "dist/howldesign-portable.md",
@@ -614,6 +615,7 @@ def _expected_outputs(
         root / "dist" / "manifest.json": manifest_text,
         root / "docs" / "assets" / "howldesign-portable.md": portable_text,
         root / "docs" / "assets" / "howldesign-compact.md": compact_text,
+        root / "docs" / "assets" / "manifest.json": manifest_text,
     }
     return outputs, manifest
 

@@ -1,0 +1,238 @@
+{
+  "schema_version": "1.0.0",
+  "name": "howldesign",
+  "version": "1.0.0",
+  "description": "Anti-slop visual design skill for generating disciplined, print-inspired image prompts, target safe-zone specs, and SVG/HTML typography overlays across 9 platforms.",
+  "entrypoint": "SKILL.md",
+  "agents_file": "AGENTS.md",
+  "manifest_docs_path": "docs/assets/manifest.json",
+  "bundles": {
+    "portable": {
+      "path": "dist/howldesign-portable.md",
+      "docs_path": "docs/assets/howldesign-portable.md",
+      "chars": 46959,
+      "bytes": 46959,
+      "sha256": "2834a9826a221df16755c72a36ec03547c8f06dcee23f6de1610ed86049d193b"
+    },
+    "compact": {
+      "path": "dist/howldesign-compact.md",
+      "docs_path": "docs/assets/howldesign-compact.md",
+      "chars": 2811,
+      "max_chars": 3500,
+      "bytes": 2811,
+      "sha256": "67d475d93934fc7fb8094535f36a2fe162487ef7385bddcfce9baa0e1edf73bb"
+    }
+  },
+  "rules": [
+    {
+      "id": "anti-slop",
+      "title": "Anti-Slop Ruleset & Prompt Linter",
+      "path": "rules/anti-slop.md"
+    },
+    {
+      "id": "typography",
+      "title": "Typography & Overlay Strategy",
+      "path": "rules/typography.md"
+    }
+  ],
+  "styles": [
+    {
+      "id": "schematic",
+      "title": "Schematic",
+      "summary": "Engineering blueprints, orthographic projection, and technical drafting diagrams on matte paper.",
+      "path": "styles/schematic.md"
+    },
+    {
+      "id": "flat-vector",
+      "title": "Flat Vector",
+      "summary": "Clean 2D Swiss editorial vector illustration with matte screenprint finish and strict 2-to-3 color cap.",
+      "path": "styles/flat-vector.md"
+    },
+    {
+      "id": "hand-inked",
+      "title": "Hand-Inked",
+      "summary": "High-contrast dip-pen, brush-ink, or woodcut editorial illustration on warm analog cotton paper.",
+      "path": "styles/hand-inked.md"
+    },
+    {
+      "id": "badge-icon",
+      "title": "Badge Icon",
+      "summary": "Minimalist circular, squircle, or square marks built for repositories, CLI tools, and app avatars.",
+      "path": "styles/badge-icon.md"
+    }
+  ],
+  "targets": [
+    {
+      "id": "linkedin",
+      "title": "LinkedIn",
+      "aspect_ratio": "4:5 (primary) / 1:1 (alternate)",
+      "resolution": "1080x1350 px / 1200x1200 px",
+      "safe_zone_summary": "8% outer margin; bottom-right carousel control kept clear; top 25-30% negative space",
+      "path": "targets/linkedin.md"
+    },
+    {
+      "id": "youtube",
+      "title": "YouTube Thumbnail",
+      "aspect_ratio": "16:9",
+      "resolution": "1280x720 px",
+      "safe_zone_summary": "Bottom-right 220x90 px timestamp reserved; top-right hover buttons; bottom 16 px progress bar",
+      "path": "targets/youtube.md"
+    },
+    {
+      "id": "blog",
+      "title": "Blog Hero & OG Social Card",
+      "aspect_ratio": "16:9 (hero) / 2:1 (wide hero) / 1.91:1 (OG crop)",
+      "resolution": "1600x900 px / 1600x800 px / 1200x630 px",
+      "safe_zone_summary": "Inner 75%x80% center crop preserves OG 1.91:1 previews across Discord, iMessage, and Slack",
+      "path": "targets/blog.md"
+    },
+    {
+      "id": "instagram",
+      "title": "Instagram",
+      "aspect_ratio": "4:5 (feed) / 9:16 (story)",
+      "resolution": "1080x1350 px / 1080x1920 px",
+      "safe_zone_summary": "Feed focal inside central 1080x1080 grid crop; Story top 250 px, bottom 340 px, sides 64 px clear",
+      "path": "targets/instagram.md"
+    },
+    {
+      "id": "facebook",
+      "title": "Facebook",
+      "aspect_ratio": "1.91:1 (link preview) / 1:1 (feed post)",
+      "resolution": "1200x630 px / 1200x1200 px",
+      "safe_zone_summary": "8% outer perimeter buffer; center 85%x80% crop safe for link cards and mobile previews",
+      "path": "targets/facebook.md"
+    },
+    {
+      "id": "x-twitter",
+      "title": "X / Twitter",
+      "aspect_ratio": "16:9 (single image)",
+      "resolution": "1600x900 px",
+      "safe_zone_summary": "6% rounded-corner buffer; bottom-left 80x44 px ALT badge clear; center 1:1 carries key interest",
+      "path": "targets/x-twitter.md"
+    },
+    {
+      "id": "github-readme",
+      "title": "GitHub README Banner",
+      "aspect_ratio": "16:9",
+      "resolution": "1280x720 px",
+      "safe_zone_summary": "Bounded matte canvas with 8% inner padding; safe on both GitHub light (#FFFFFF) and dark (#0D1117) modes",
+      "path": "targets/github-readme.md"
+    },
+    {
+      "id": "slide-deck",
+      "title": "Slide Deck",
+      "aspect_ratio": "16:9",
+      "resolution": "1920x1080 px",
+      "safe_zone_summary": "Left 55% or top 30% matte space for bullets; 6% projector overscan; top-right 18% video-call PiP corner",
+      "path": "targets/slide-deck.md"
+    },
+    {
+      "id": "general-web",
+      "title": "General Web & Editorial Cards",
+      "aspect_ratio": "16:9 (default) / 4:3 (card) / 1.91:1 (generic OG)",
+      "resolution": "1600x900 px / 1200x900 px / 1200x630 px",
+      "safe_zone_summary": "10% responsive object-fit: cover crop margin around all four sides",
+      "path": "targets/general-web.md"
+    }
+  ],
+  "palettes": [
+    {
+      "id": "swiss-blueprint",
+      "name": "Swiss Blueprint",
+      "colors": [
+        {
+          "role": "ground",
+          "hex": "#F4F1EA",
+          "name": "Drafting Paper",
+          "share": "60%"
+        },
+        {
+          "role": "structure",
+          "hex": "#14213D",
+          "name": "Prussian Drafting Navy",
+          "share": "30%"
+        },
+        {
+          "role": "accent",
+          "hex": "#B83227",
+          "name": "Vermilion Ink",
+          "share": "10%"
+        }
+      ],
+      "path": "palettes/palettes.md",
+      "summary": "Crisp architectural drafting stock paired with deep Prussian navy and restrained vermilion ink. High contrast for technical writing, diagrams, GitHub banners, and LinkedIn posts."
+    },
+    {
+      "id": "darkroom-carbon",
+      "name": "Darkroom Carbon",
+      "colors": [
+        {
+          "role": "ground",
+          "hex": "#121417",
+          "name": "Matte Charcoal Slate",
+          "share": "60%"
+        },
+        {
+          "role": "structure",
+          "hex": "#EAE6DF",
+          "name": "Uncoated Bone White",
+          "share": "30%"
+        },
+        {
+          "role": "accent",
+          "hex": "#D97724",
+          "name": "Safety Amber",
+          "share": "10%"
+        }
+      ],
+      "path": "palettes/palettes.md",
+      "summary": "Matte charcoal ground with warm uncoated bone white and calibrated safety amber. Built for dark-mode engineering posts, YouTube thumbnails, developer tools, and app badges without purple/cyan slop."
+    },
+    {
+      "id": "editorial-ink",
+      "name": "Editorial Ink",
+      "colors": [
+        {
+          "role": "ground",
+          "hex": "#FAF7F0",
+          "name": "Warm Cotton Stock",
+          "share": "65%"
+        },
+        {
+          "role": "structure",
+          "hex": "#18181B",
+          "name": "Archival Carbon Black",
+          "share": "35%"
+        }
+      ],
+      "path": "palettes/palettes.md",
+      "summary": "Strict 2-color archival press duotone on warm cotton stock. Unmatched restraint for essays, hand-inked spot illustrations, print-inspired slides, and minimalist monochrome repository marks."
+    },
+    {
+      "id": "botanical-press",
+      "name": "Botanical Press",
+      "colors": [
+        {
+          "role": "ground",
+          "hex": "#F2EFE9",
+          "name": "Stone Linen",
+          "share": "60%"
+        },
+        {
+          "role": "structure",
+          "hex": "#1B4332",
+          "name": "Deep Forest Pine",
+          "share": "30%"
+        },
+        {
+          "role": "accent",
+          "hex": "#A64B2A",
+          "name": "Terracotta Ochre",
+          "share": "10%"
+        }
+      ],
+      "path": "palettes/palettes.md",
+      "summary": "Grounded stone linen, deep forest pine, and earthy terracotta ochre. Ideal for calm editorial stories, sustainability or craft topics, newsletters, and independent product launches."
+    }
+  ]
+}
