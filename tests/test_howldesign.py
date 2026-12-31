@@ -340,14 +340,25 @@ class TestDocsSite(unittest.TestCase):
         self,
     ) -> None:
         html = (REPO_ROOT / "docs" / "index.html").read_text(encoding="utf-8")
+        og_url = "https://howlcipher.github.io/howldesign/"
+        og_image = (
+            "https://howlcipher.github.io/howldesign/assets/og-card.png"
+        )
         self.assertIn("./assets/howldesign-portable.md", html)
         self.assertIn("./assets/howldesign-compact.md", html)
-        self.assertIn("./assets/og-card.png", html)
+        self.assertIn(f'property="og:url" content="{og_url}"', html)
+        self.assertIn(f'property="og:image" content="{og_image}"', html)
+        self.assertIn(f'name="twitter:image" content="{og_image}"', html)
+        og_path = REPO_ROOT / "docs" / "assets" / "og-card.png"
+        self.assertTrue(og_path.is_file())
+        self.assertGreater(og_path.stat().st_size, 0)
         self.assertIn('id="copy-full-btn"', html)
         self.assertIn('id="copy-compact-btn"', html)
         self.assertIn('id="copy-status"', html)
         self.assertNotRegex(html, r'<script[^>]+src=["\']https?://')
-        self.assertNotRegex(html, r'<link[^>]+href=["\']https?://')
+        self.assertNotRegex(
+            html, r'<link[^>]+rel=["\']stylesheet["\'][^>]+href=["\']https?://'
+        )
 
     def test_styles_contain_no_css_gradients_and_keep_palette(self) -> None:
         css = (REPO_ROOT / "docs" / "styles.css").read_text(encoding="utf-8")

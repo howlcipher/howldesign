@@ -748,6 +748,10 @@ h3 {
   border-bottom: 0;
 }
 
+.targets-table td:first-child code {
+  white-space: nowrap;
+}
+
 /* Footer */
 .site-footer {
   padding: 28px 0 40px;
@@ -814,5 +818,16 @@ h3 {
   .tab-panel,
   .compare-card {
     padding: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .site-nav {
+    gap: 12px;
+  }
+
+  .site-nav a {
+    font-size: 0.76rem;
+    letter-spacing: 0.04em;
   }
 }

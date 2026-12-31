@@ -2,6 +2,13 @@
 
 All notable changes to `howldesign` are recorded in this file.
 
+## 1.0.1 (2026-12-30)
+
+### Fixed
+- **OpenGraph & Twitter Card metadata (`docs/index.html`):** Switched `og:image` and `twitter:image` to absolute URLs (`https://howlcipher.github.io/howldesign/assets/og-card.png`) and added `<link rel="canonical">` plus `og:url` so Discord, iMessage, LinkedIn, Slack, and X unfurlers render the preview card reliably.
+- **Mobile layout polish (`docs/styles.css`):** Prevented mid-slug wrapping in the first column of the targets table (`white-space: nowrap`) and tightened header navigation spacing/size below `480px` so all four nav links sit cleanly on one row at `390px` width.
+- **Site tests (`tests/test_howldesign.py`):** Verified absolute OG/Twitter URLs, non-empty `og-card.png`, and zero external script/stylesheet references (while allowing `rel="canonical"`).
+
 ## 1.0.0 (2026-12-30)
 
 Initial release covering all four tracked HowlProject milestones:
