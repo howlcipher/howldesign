@@ -367,8 +367,229 @@
   var demoState = {
     style: "schematic",
     target: "youtube",
-    palette: "swiss-blueprint"
+    palette: "swiss-blueprint",
+    lastCuratedPalette: "swiss-blueprint"
   };
+
+  var customPalette = {
+    ground: "#F4F1EA",
+    structure: "#14213D",
+    accent: "#B83227",
+    useAccent: true,
+    touched: false
+  };
+
+  function normalizeHex(raw, allowShort) {
+    if (typeof raw !== "string") {
+      return null;
+    }
+    var cleaned = raw.trim().replace(/^#/, "");
+    if (allowShort && /^[0-9A-Fa-f]{3}$/.test(cleaned)) {
+      cleaned =
+        cleaned[0] + cleaned[0] +
+        cleaned[1] + cleaned[1] +
+        cleaned[2] + cleaned[2];
+    }
+    if (!/^[0-9A-Fa-f]{6}$/.test(cleaned)) {
+      return null;
+    }
+    return "#" + cleaned.toUpperCase();
+  }
+
+  function hexToRgb(hex) {
+    var norm = normalizeHex(hex, true) || "#000000";
+    return {
+      r: parseInt(norm.slice(1, 3), 16),
+      g: parseInt(norm.slice(3, 5), 16),
+      b: parseInt(norm.slice(5, 7), 16)
+    };
+  }
+
+  function srgbToLinear(channel) {
+    var v = channel / 255;
+    return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+  }
+
+  function relativeLuminance(hex) {
+    var rgb = hexToRgb(hex);
+    return (
+      0.2126 * srgbToLinear(rgb.r) +
+      0.7152 * srgbToLinear(rgb.g) +
+      0.0722 * srgbToLinear(rgb.b)
+    );
+  }
+
+  function contrastRatio(hexA, hexB) {
+    var l1 = relativeLuminance(hexA);
+    var l2 = relativeLuminance(hexB);
+    var hi = Math.max(l1, l2);
+    var lo = Math.min(l1, l2);
+    return (hi + 0.05) / (lo + 0.05);
+  }
+
+  function isHarshNeon(hex) {
+    var rgb = hexToRgb(hex);
+    var r = rgb.r / 255;
+    var g = rgb.g / 255;
+    var b = rgb.b / 255;
+    var max = Math.max(r, g, b);
+    var min = Math.min(r, g, b);
+    var l = (max + min) / 2;
+    var delta = max - min;
+    var s = delta === 0 ? 0 : delta / (1 - Math.abs(2 * l - 1));
+    return s >= 0.92 && l >= 0.42 && l <= 0.58;
+  }
+
+  function getActivePalette() {
+    if (demoState.palette === "custom") {
+      var activeAccent = customPalette.useAccent
+        ? customPalette.accent
+        : customPalette.structure;
+      var activeColors = customPalette.useAccent
+        ? [customPalette.ground, customPalette.structure, customPalette.accent]
+        : [customPalette.ground, customPalette.structure];
+      return {
+        name: customPalette.useAccent
+          ? "Custom Palette (3-Color)"
+          : "Custom Palette (2-Color)",
+        ground: customPalette.ground,
+        structure: customPalette.structure,
+        accent: activeAccent,
+        colors: activeColors,
+        isCustom: true
+      };
+    }
+    return PALETTES[demoState.palette];
+  }
+
+  function seedCustomFromCurated(slug) {
+    var pal = PALETTES[slug] || PALETTES["swiss-blueprint"];
+    customPalette.ground = pal.ground;
+    customPalette.structure = pal.structure;
+    customPalette.accent = pal.accent;
+    customPalette.useAccent = pal.colors.length === 3;
+  }
+
+  function appendContrastLine(container, text) {
+    var p = document.createElement("p");
+    p.className = "custom-contrast-line";
+    p.textContent = text;
+    container.appendChild(p);
+  }
+
+  function syncCustomPaletteUi(forceHexInputs) {
+    var panel = document.getElementById("demo-custom-palette");
+    var triggerBtn = document.getElementById("custom-palette-btn");
+    var isCustom = demoState.palette === "custom";
+    if (panel) {
+      panel.hidden = !isCustom;
+    }
+    if (triggerBtn) {
+      triggerBtn.setAttribute("aria-expanded", isCustom ? "true" : "false");
+    }
+
+    var dotGround = document.getElementById("custom-dot-ground");
+    var dotStructure = document.getElementById("custom-dot-structure");
+    var dotAccent = document.getElementById("custom-dot-accent");
+    if (dotGround) {
+      dotGround.style.backgroundColor = customPalette.ground;
+    }
+    if (dotStructure) {
+      dotStructure.style.backgroundColor = customPalette.structure;
+    }
+    if (dotAccent) {
+      dotAccent.style.backgroundColor = customPalette.accent;
+      dotAccent.hidden = !customPalette.useAccent;
+    }
+
+    var pairs = [
+      { role: "ground", picker: "custom-ground-picker", hex: "custom-ground-hex" },
+      { role: "structure", picker: "custom-structure-picker", hex: "custom-structure-hex" },
+      { role: "accent", picker: "custom-accent-picker", hex: "custom-accent-hex" }
+    ];
+    pairs.forEach(function (pair) {
+      var pickerEl = document.getElementById(pair.picker);
+      var hexEl = document.getElementById(pair.hex);
+      var value = customPalette[pair.role];
+      if (pickerEl) {
+        pickerEl.value = value.toLowerCase();
+      }
+      if (hexEl && (forceHexInputs || hexEl !== document.activeElement)) {
+        hexEl.value = value;
+        hexEl.removeAttribute("aria-invalid");
+      }
+    });
+
+    var accentCheck = document.getElementById("custom-accent-enabled");
+    var accentRow = document.getElementById("custom-accent-row");
+    var accentPicker = document.getElementById("custom-accent-picker");
+    var accentHex = document.getElementById("custom-accent-hex");
+    if (accentCheck) {
+      accentCheck.checked = customPalette.useAccent;
+    }
+    if (accentRow) {
+      accentRow.classList.toggle("is-disabled", !customPalette.useAccent);
+    }
+    if (accentPicker) {
+      accentPicker.disabled = !customPalette.useAccent;
+    }
+    if (accentHex) {
+      accentHex.disabled = !customPalette.useAccent;
+    }
+
+    var statusEl = document.getElementById("custom-contrast-status");
+    if (!statusEl) {
+      return;
+    }
+    statusEl.textContent = "";
+
+    var structRatio = contrastRatio(customPalette.ground, customPalette.structure);
+    var structRating = structRatio >= 7
+      ? "WCAG AAA"
+      : structRatio >= 4.5
+        ? "WCAG AA"
+        : "Low contrast < 4.5:1";
+    appendContrastLine(
+      statusEl,
+      "Ground / Structure: " + structRatio.toFixed(1) + ":1 (" + structRating + ")"
+    );
+
+    var warn = structRatio < 4.5;
+    if (customPalette.useAccent) {
+      var accentRatio = contrastRatio(customPalette.ground, customPalette.accent);
+      var accentRating = accentRatio >= 4.5
+        ? "WCAG AA"
+        : accentRatio >= 3.0
+          ? "large/graphic >= 3.0:1"
+          : "Low contrast < 3.0:1";
+      appendContrastLine(
+        statusEl,
+        "Ground / Accent: " + accentRatio.toFixed(1) + ":1 (" + accentRating + ")"
+      );
+      if (accentRatio < 3.0) {
+        warn = true;
+      }
+    } else {
+      appendContrastLine(
+        statusEl,
+        "2-color duotone mode active (accent reuses structure)."
+      );
+    }
+
+    var activeHexes = customPalette.useAccent
+      ? [customPalette.ground, customPalette.structure, customPalette.accent]
+      : [customPalette.ground, customPalette.structure];
+    var neonHexes = activeHexes.filter(isHarshNeon);
+    if (neonHexes.length) {
+      warn = true;
+      appendContrastLine(
+        statusEl,
+        "Warning: harsh neon hex (" + neonHexes.join(", ") +
+        ") degrades under JPEG compression; prefer muted matte ink."
+      );
+    }
+    statusEl.setAttribute("data-level", warn ? "warn" : "pass");
+  }
 
   function svgEl(tag, attrs, text) {
     var node = document.createElementNS(SVG_NS, tag);
@@ -568,7 +789,7 @@
 
   function buildDemoSvg(showZones, includeGuides) {
     var tgt = TARGETS[demoState.target];
-    var pal = PALETTES[demoState.palette];
+    var pal = getActivePalette();
     var headline = document.getElementById("demo-headline").value.trim();
 
     var svg = svgEl("svg", {
@@ -697,7 +918,7 @@
     }
 
     var styleObj = STYLES[demoState.style];
-    var palObj = PALETTES[demoState.palette];
+    var palObj = getActivePalette();
     var tgtObj = TARGETS[demoState.target];
     var rawText = document.getElementById("demo-input").value;
     var showZones = document.getElementById("demo-safezones").checked;
@@ -753,6 +974,27 @@
       "Safe-zone protected: " + tgtObj.negSpace,
       "Palette locked to " + palObj.name + " (" + palObj.colors.join(", ") + ")."
     ];
+    if (palObj.isCustom) {
+      var structRatio = contrastRatio(palObj.ground, palObj.structure);
+      if (structRatio >= 4.5) {
+        auditItems.push(
+          "Custom palette WCAG contrast verified: Ground/Structure " +
+          structRatio.toFixed(1) + ":1 (AA pass)."
+        );
+      } else {
+        auditItems.push(
+          "Contrast warning: Ground/Structure is " +
+          structRatio.toFixed(1) + ":1 (< 4.5:1 WCAG AA)."
+        );
+      }
+      var neonHits = palObj.colors.filter(isHarshNeon);
+      if (neonHits.length) {
+        auditItems.push(
+          "Neon guardrail warning: " + neonHits.join(", ") +
+          " may halo or clip under JPEG compression."
+        );
+      }
+    }
     renderList(document.getElementById("demo-audit-list"), auditItems);
 
     var serializer = new XMLSerializer();
@@ -1078,11 +1320,126 @@
 
     paletteBtns.forEach(function (btn) {
       btn.addEventListener("click", function () {
-        demoState.palette = btn.dataset.demoPalette;
+        var slug = btn.dataset.demoPalette;
+        if (slug === "custom") {
+          if (!customPalette.touched) {
+            seedCustomFromCurated(demoState.lastCuratedPalette);
+          }
+          demoState.palette = "custom";
+          syncPressedButtons("[data-demo-palette]", "data-demo-palette", "custom");
+          syncCustomPaletteUi(true);
+          renderDemo();
+          return;
+        }
+        demoState.lastCuratedPalette = slug;
+        demoState.palette = slug;
         syncPressedButtons("[data-demo-palette]", "data-demo-palette", demoState.palette);
+        syncCustomPaletteUi(false);
         renderDemo();
       });
     });
+
+    [
+      { role: "ground", picker: "custom-ground-picker", hex: "custom-ground-hex" },
+      { role: "structure", picker: "custom-structure-picker", hex: "custom-structure-hex" },
+      { role: "accent", picker: "custom-accent-picker", hex: "custom-accent-hex" }
+    ].forEach(function (entry) {
+      var pickerEl = document.getElementById(entry.picker);
+      var hexEl = document.getElementById(entry.hex);
+      if (pickerEl) {
+        pickerEl.addEventListener("input", function () {
+          var normalized = normalizeHex(pickerEl.value, false);
+          if (!normalized) {
+            return;
+          }
+          customPalette[entry.role] = normalized;
+          customPalette.touched = true;
+          if (hexEl) {
+            hexEl.value = normalized;
+            hexEl.removeAttribute("aria-invalid");
+          }
+          syncCustomPaletteUi(false);
+          renderDemo();
+        });
+      }
+      if (hexEl) {
+        hexEl.addEventListener("input", function () {
+          var normalized = normalizeHex(hexEl.value, false);
+          if (!normalized) {
+            hexEl.setAttribute("aria-invalid", "true");
+            return;
+          }
+          hexEl.removeAttribute("aria-invalid");
+          customPalette[entry.role] = normalized;
+          customPalette.touched = true;
+          if (pickerEl) {
+            pickerEl.value = normalized.toLowerCase();
+          }
+          syncCustomPaletteUi(false);
+          renderDemo();
+        });
+        hexEl.addEventListener("blur", function () {
+          var normalized = normalizeHex(hexEl.value, true);
+          if (normalized) {
+            customPalette[entry.role] = normalized;
+            customPalette.touched = true;
+          }
+          hexEl.value = customPalette[entry.role];
+          hexEl.removeAttribute("aria-invalid");
+          syncCustomPaletteUi(true);
+          renderDemo();
+        });
+      }
+    });
+
+    var accentToggle = document.getElementById("custom-accent-enabled");
+    if (accentToggle) {
+      accentToggle.addEventListener("change", function () {
+        customPalette.useAccent = accentToggle.checked;
+        customPalette.touched = true;
+        syncCustomPaletteUi(false);
+        renderDemo();
+      });
+    }
+
+    var swapBtn = document.getElementById("custom-swap-btn");
+    if (swapBtn) {
+      swapBtn.addEventListener("click", function () {
+        var prevGround = customPalette.ground;
+        customPalette.ground = customPalette.structure;
+        customPalette.structure = prevGround;
+        customPalette.touched = true;
+        syncCustomPaletteUi(true);
+        renderDemo();
+      });
+    }
+
+    var seedBtn = document.getElementById("custom-seed-btn");
+    if (seedBtn) {
+      seedBtn.addEventListener("click", function () {
+        seedCustomFromCurated(demoState.lastCuratedPalette);
+        customPalette.touched = false;
+        syncCustomPaletteUi(true);
+        renderDemo();
+      });
+    }
+
+    var copyHexBtn = document.getElementById("custom-copy-hex-btn");
+    if (copyHexBtn) {
+      copyHexBtn.addEventListener("click", function () {
+        var summary = customPalette.useAccent
+          ? "Ground: " + customPalette.ground +
+            " | Structure: " + customPalette.structure +
+            " | Accent: " + customPalette.accent
+          : "Ground: " + customPalette.ground +
+            " | Structure: " + customPalette.structure;
+        writeClipboard(summary).then(function () {
+          flashButton(copyHexBtn, "Copied", "Copy Hexes");
+        }).catch(function () {
+          flashButton(copyHexBtn, "Failed", "Copy Hexes");
+        });
+      });
+    }
 
     presetBtns.forEach(function (btn) {
       btn.addEventListener("click", function () {
@@ -1093,11 +1450,13 @@
         demoState.style = preset.style;
         demoState.target = preset.target;
         demoState.palette = preset.palette;
+        demoState.lastCuratedPalette = preset.palette;
         targetSelect.value = preset.target;
         rawInput.value = preset.raw;
         headlineInput.value = preset.headline;
         syncPressedButtons("[data-demo-style]", "data-demo-style", demoState.style);
         syncPressedButtons("[data-demo-palette]", "data-demo-palette", demoState.palette);
+        syncCustomPaletteUi(false);
         renderDemo();
       });
     });
@@ -1134,6 +1493,7 @@
       });
     }
 
+    syncCustomPaletteUi(true);
     renderDemo();
   }
 
