@@ -448,6 +448,9 @@ class TestDocsSite(unittest.TestCase):
             "demo-input",
             "demo-headline-note",
             "demo-svg-host",
+            "stage-yt-after",
+            "stage-li-after",
+            "stage-gh-after",
             "copy-full-btn",
             "copy-compact-btn",
             "copy-status",
@@ -467,6 +470,8 @@ class TestDocsSite(unittest.TestCase):
             with self.subTest(platform=platform):
                 self.assertIn(f'id="tab-{platform}"', html)
                 self.assertIn(f'id="panel-{platform}"', html)
+        self.assertIn("showcase-svg-overlay", html)
+        self.assertIn("data-toggle-overlay", html)
         self.assertNotIn("\u2014", html)
         self.assertNotIn("4 palettes", html)
         self.assertNotRegex(html, r'<script[^>]+src=["\']https?://')
@@ -494,6 +499,7 @@ class TestDocsSite(unittest.TestCase):
         self.assertIn("isHarshNeon", js)
         self.assertIn("getActivePalette", js)
         self.assertIn("getGuidePalette", js)
+        self.assertIn("initShowcaseOverlayToggles", js)
         self.assertNotIn("renderScenario", js)
         self.assertNotIn("var SCENARIOS", js)
         self.assertIn("ClipboardItem", js)

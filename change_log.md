@@ -2,6 +2,13 @@
 
 All notable changes to `howldesign` are recorded in this file.
 
+## 1.2.3 (2027-01-01)
+
+### Added
+- **Art-directed showcase base illustrations (`docs/assets/examples/*-after.jpg`):** Replaced flat/sparse placeholder After images with rich editorial print illustrations across all 3 pairs: isometric Swiss modernist server monolith cutaway (`youtube-after.jpg`, `flat-vector`), hand-inked industrial pressure valve (`linkedin-after.jpg`, `hand-inked` so all 3 showcase pairs now demonstrate distinct style lanes), and bold isometric modular network router cutaway (`readme-after.jpg`, `schematic`).
+- **Live toggleable SVG typography overlays (`docs/index.html`, `docs/styles.css`, `docs/app.js`):** Added pixel-aligned inline SVG overlays over each After card's reserved negative space (`#stage-yt-after`, `#stage-li-after`, `#stage-gh-after`) paired with `Hide SVG Overlay` / `Show SVG Overlay` toggles (`initShowcaseOverlayToggles`) so visitors see both the finished graphic and the raw zero-text raster base.
+- **Tests (`tests/test_howldesign.py`):** Asserted overlay stage IDs, `showcase-svg-overlay`, `data-toggle-overlay`, and `initShowcaseOverlayToggles`.
+
 ## 1.2.2 (2027-01-01)
 
 ### Fixed

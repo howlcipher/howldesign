@@ -996,6 +996,52 @@ h3 {
   margin: 0 auto;
 }
 
+.card-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.overlay-toggle-btn[aria-pressed="false"] {
+  border-style: dashed;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.showcase-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.showcase-stage-portrait {
+  aspect-ratio: 4 / 5;
+  max-width: 368px;
+  margin: 0 auto;
+}
+
+.showcase-stage img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: cover;
+}
+
+.showcase-svg-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.showcase-stage[data-overlay="hidden"] .showcase-svg-overlay {
+  display: none;
+}
+
 .compare-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
