@@ -100,6 +100,34 @@
       structure: "#1B4332",
       accent: "#A64B2A",
       colors: ["#F2EFE9", "#1B4332", "#A64B2A"]
+    },
+    "cobalt-technical": {
+      name: "Cobalt Technical",
+      ground: "#EEF2F7",
+      structure: "#0E3386",
+      accent: "#C42E2E",
+      colors: ["#EEF2F7", "#0E3386", "#C42E2E"]
+    },
+    "warm-newsprint": {
+      name: "Warm Newsprint",
+      ground: "#F6EFE2",
+      structure: "#2B2520",
+      accent: "#1E5B63",
+      colors: ["#F6EFE2", "#2B2520", "#1E5B63"]
+    },
+    "midnight-blueprint": {
+      name: "Midnight Blueprint",
+      ground: "#0F1E36",
+      structure: "#F2EFE9",
+      accent: "#E0A422",
+      colors: ["#0F1E36", "#F2EFE9", "#E0A422"]
+    },
+    "monolith-slate": {
+      name: "Monolith Slate",
+      ground: "#1B1F24",
+      structure: "#ECEAE4",
+      accent: "#ECEAE4",
+      colors: ["#1B1F24", "#ECEAE4"]
     }
   };
 
@@ -1110,7 +1138,26 @@
   }
 
   function initScenarios() {
+    var targetCopyBtns = document.querySelectorAll(".mini-copy-btn[data-copy-target]");
+    targetCopyBtns.forEach(function (btn) {
+      var original = btn.textContent.trim();
+      btn.addEventListener("click", function () {
+        var el = document.getElementById(btn.dataset.copyTarget);
+        if (!el) {
+          return;
+        }
+        writeClipboard(el.textContent).then(function () {
+          flashButton(btn, "Copied", original);
+        }).catch(function () {
+          flashButton(btn, "Failed", original);
+        });
+      });
+    });
+
     var scenarioBtns = Array.prototype.slice.call(document.querySelectorAll(".scenario-btn"));
+    if (!scenarioBtns.length) {
+      return;
+    }
     scenarioBtns.forEach(function (btn) {
       btn.addEventListener("click", function () {
         var selected = btn.dataset.scenario;

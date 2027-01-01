@@ -22,7 +22,7 @@ External Go binaries, agent routers, and CLI wrappers should read `dist/manifest
   3. `## 3. Compression & Legibility Rules`
   4. `## 4. Composition Guidance`
 - Every palette in `palettes/palettes.md` must contain 2 or 3 valid `#RRGGBB` hex colors.
-- `dist/howldesign-compact.md` must stay strictly under `3,500` characters while indexing all 4 styles, 4 palettes, and 9 targets.
+- `dist/howldesign-compact.md` must stay strictly under `3,500` characters while indexing all 4 styles, 8 palettes, and 9 targets.
 - `docs/assets/howldesign-portable.md` and `docs/assets/howldesign-compact.md` must remain byte-identical copies of their counterparts in `dist/`.
 - `docs/` must remain self-contained (zero external CDN scripts, zero CSS gradient washes, clean WCAG 2.1 AA contrast).
 

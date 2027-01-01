@@ -790,29 +790,52 @@ h3 {
   padding: 0;
 }
 
-/* Before / After Linter */
-.scenario-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 20px;
+/* Before / After Showcase */
+.showcase-stack {
+  display: grid;
+  gap: 28px;
 }
 
-.scenario-btn {
-  min-height: 44px;
-  padding: 8px 16px;
+.showcase-pair {
   border: 1.5px solid var(--border);
-  background: var(--surface-white);
-  color: var(--ink);
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
-  font-weight: 700;
-  cursor: pointer;
+  background: var(--ground);
+  padding: 20px;
 }
 
-.scenario-btn[aria-pressed="true"] {
-  background: var(--ink);
-  color: var(--ground);
+.showcase-pair-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1.5px solid var(--border);
+}
+
+.showcase-pair-head h3 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.showcase-figure {
+  margin: 0 0 16px;
+  border: 1.5px solid var(--border);
+  background: var(--ground);
+  overflow: hidden;
+}
+
+.showcase-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.showcase-figure-portrait img {
+  max-height: 460px;
+  width: auto;
+  max-width: 100%;
+  margin: 0 auto;
 }
 
 .compare-grid {

@@ -10,17 +10,17 @@
     "portable": {
       "path": "dist/howldesign-portable.md",
       "docs_path": "docs/assets/howldesign-portable.md",
-      "chars": 46959,
-      "bytes": 46959,
-      "sha256": "2834a9826a221df16755c72a36ec03547c8f06dcee23f6de1610ed86049d193b"
+      "chars": 48660,
+      "bytes": 48660,
+      "sha256": "4a2ec6cc3b0ce2236341990ec5d15a56ec09ae7b6a31b48228584f73d7d0af9d"
     },
     "compact": {
       "path": "dist/howldesign-compact.md",
       "docs_path": "docs/assets/howldesign-compact.md",
-      "chars": 2811,
+      "chars": 3059,
       "max_chars": 3500,
-      "bytes": 2811,
-      "sha256": "67d475d93934fc7fb8094535f36a2fe162487ef7385bddcfce9baa0e1edf73bb"
+      "bytes": 3059,
+      "sha256": "d84144ea5a9cf1dc7f264614a59fbed8c11c4cdbb68f3bbc0ca1c31f7a59b7c9"
     }
   },
   "rules": [
@@ -233,6 +233,104 @@
       ],
       "path": "palettes/palettes.md",
       "summary": "Grounded stone linen, deep forest pine, and earthy terracotta ochre. Ideal for calm editorial stories, sustainability or craft topics, newsletters, and independent product launches."
+    },
+    {
+      "id": "cobalt-technical",
+      "name": "Cobalt Technical",
+      "colors": [
+        {
+          "role": "ground",
+          "hex": "#EEF2F7",
+          "name": "Cool Drafting Mist",
+          "share": "60%"
+        },
+        {
+          "role": "structure",
+          "hex": "#0E3386",
+          "name": "Heritage Cobalt Blue",
+          "share": "30%"
+        },
+        {
+          "role": "accent",
+          "hex": "#C42E2E",
+          "name": "Signal Crimson",
+          "share": "10%"
+        }
+      ],
+      "path": "palettes/palettes.md",
+      "summary": "Cool drafting mist paired with heritage cobalt blue and restrained signal crimson. Built for crisp engineering diagrams, systems benchmarks, sports analytics, and technical social graphics."
+    },
+    {
+      "id": "warm-newsprint",
+      "name": "Warm Newsprint",
+      "colors": [
+        {
+          "role": "ground",
+          "hex": "#F6EFE2",
+          "name": "Aged Newsprint",
+          "share": "60%"
+        },
+        {
+          "role": "structure",
+          "hex": "#2B2520",
+          "name": "Warm Espresso Ink",
+          "share": "30%"
+        },
+        {
+          "role": "accent",
+          "hex": "#1E5B63",
+          "name": "Muted Petrol Teal",
+          "share": "10%"
+        }
+      ],
+      "path": "palettes/palettes.md",
+      "summary": "Aged broadsheet paper with warm espresso ink and muted petrol teal accent. Suited for essays, research briefs, newsletter headers, and analog editorial storytelling."
+    },
+    {
+      "id": "midnight-blueprint",
+      "name": "Midnight Blueprint",
+      "colors": [
+        {
+          "role": "ground",
+          "hex": "#0F1E36",
+          "name": "Deep Blueprint Navy",
+          "share": "60%"
+        },
+        {
+          "role": "structure",
+          "hex": "#F2EFE9",
+          "name": "Chalk Drafting White",
+          "share": "30%"
+        },
+        {
+          "role": "accent",
+          "hex": "#E0A422",
+          "name": "Drafting Ochre Gold",
+          "share": "10%"
+        }
+      ],
+      "path": "palettes/palettes.md",
+      "summary": "Authentic Prussian blueprint navy ground with chalk drafting white and ochre gold accent. Built for dark-surface schematics, keynote section breaks, and high-contrast developer banners."
+    },
+    {
+      "id": "monolith-slate",
+      "name": "Monolith Slate",
+      "colors": [
+        {
+          "role": "ground",
+          "hex": "#1B1F24",
+          "name": "Anodized Slate",
+          "share": "65%"
+        },
+        {
+          "role": "structure",
+          "hex": "#ECEAE4",
+          "name": "Matte Chalk",
+          "share": "35%"
+        }
+      ],
+      "path": "palettes/palettes.md",
+      "summary": "Strict 2-color dark archival duotone counterpart to Editorial Ink. Ideal for minimalist CLI tool marks, dark-mode README banners, and stark monochrome essays."
     }
   ]
 }
