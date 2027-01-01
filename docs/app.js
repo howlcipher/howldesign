@@ -28,17 +28,40 @@
 
   var BANNED_TELLS = [
     "purple and blue gradient background",
+    "purple/blue/cyan tech gradients",
     "purple/blue tech gradient",
+    "purple and blue gradient",
+    "purple/blue gradient",
+    "photorealistic glassmorphism cards",
+    "floating holographic graphs",
+    "floating dark code windows",
+    "floating code windows",
+    "fake code windows",
+    "holographic terminal text",
+    "floating neon streams",
+    "neon cyan streams",
+    "glowing neon brains",
+    "glowing brains",
+    "unreal engine lighting",
+    "octane render lighting",
+    "cluttered pseudo-infographics",
+    "pseudo-infographic",
+    "glassmorphism cards",
+    "holographic graphs",
     "bold red underlines",
     "bold red underline",
     "clickbait arrows",
     "clickbait arrow",
     "warped badge text",
+    "award-winning style",
+    "corporate tech style",
+    "developer vibes",
     "plastic skin",
     "waxy skin",
-    "cluttered pseudo-infographics",
-    "pseudo-infographic",
     "glassmorphism",
+    "red circles",
+    "red circle",
+    "shocked face",
     "red arrow",
     "fake graphs",
     "neon cyan",
@@ -154,8 +177,8 @@
       h: 500,
       negSpace: "Top 28% clear matte band; 8% outer margin; BR carousel pill clear.",
       safeNote: "Dashed guides mark 8% outer margin, TR slide counter, and BR carousel chevron.",
-      overlay: { x: 40, y: 88, maxChars: 18, align: "left", size: 30 },
-      subject: { cx: 200, cy: 318, scale: 1.05 },
+      overlay: { x: 46, y: 124, maxChars: 17, align: "left", size: 28 },
+      subject: { cx: 200, cy: 318, scale: 0.88 },
       zones: [
         { x: 32, y: 40, w: 336, h: 420, label: "8% SAFE FRAME", outlineOnly: true },
         { x: 322, y: 422, w: 46, h: 46, label: "NEXT" },
@@ -169,8 +192,8 @@
       h: 315,
       negSpace: "Left 46% empty matte zone inside central 75%x80% OG safe crop.",
       safeNote: "Dashed guide marks central 75%x80% crop preserved by Discord, iMessage, and Slack unfurls.",
-      overlay: { x: 52, y: 120, maxChars: 14, align: "left", size: 34 },
-      subject: { cx: 432, cy: 158, scale: 0.9 },
+      overlay: { x: 90, y: 122, maxChars: 13, align: "left", size: 28 },
+      subject: { cx: 416, cy: 158, scale: 0.82 },
       zones: [
         { x: 75, y: 31, w: 450, h: 252, label: "OG SAFE CROP", outlineOnly: true }
       ]
@@ -281,89 +304,6 @@
     }
   };
 
-  var SCENARIOS = {
-    youtube: {
-      meta: "10 banned tokens stripped",
-      segments: [
-        "Create a ", { slop: "cinematic" }, ", ", { slop: "hyper-realistic" }, " ",
-        { slop: "8k" }, " YouTube thumbnail of a ", { slop: "glowing neon" }, " ",
-        { slop: "futuristic" }, " server rack with ", { slop: "intricate details" }, ", ",
-        { slop: "volumetric lighting" }, ", purple and blue gradient background, floating ",
-        { slop: "holographic" }, " graphs, bold red arrow pointing to a warped badge saying \"10X FASTER\", ",
-        { slop: "trending on ArtStation" }, ", ", { slop: "masterpiece" }, "."
-      ],
-      issues: [
-        "10 banned hype tokens trigger over-rendered stock sci-fi noise.",
-        "Purple/blue tech gradient and floating graphs read immediately as AI slop.",
-        "Clickbait red arrow and warped badge text collapse into garbled lettering.",
-        "No bottom-right 220x90 px safe zone for the YouTube timestamp pill."
-      ],
-      spec: "flat-vector / youtube (16:9, 1280x720)",
-      palette: ["#F4F1EA", "#14213D", "#B83227"],
-      afterPrompt:
-        "Flat 2D Swiss editorial vector illustration in a 16:9 composition (1280x720) with a matte screenprint finish on warm uncoated drafting paper (#F4F1EA). Reserve the left 42% as calm empty matte #F4F1EA negative space for an external SVG headline overlay. On the right center, draw a single minimalist orthographic server tower in solid Prussian drafting navy (#14213D) with one clean vertical intake bar highlighted in matte vermilion ink (#B83227). Keep the bottom-right corner (220x90 px), top-right hover zone, and bottom 16 px bar completely clear #F4F1EA paper. Hard flat edges, flat ambient lighting, zero gradients, zero drop shadows, zero glow. No text, no letters, no numbers, no labels, no logos, no arrows, no graphs, no UI chrome, no watermarks.",
-      audit: [
-        "Stripped all 10 banned buzzwords and replaced them with matte screenprint craft.",
-        "Removed purple/blue gradient, red arrow, fake graphs, and warped badge text.",
-        "Zero-text clause enforced; supply a 2-to-4 word SVG hook separately.",
-        "Bottom-right 220x90 px timestamp zone protected; silhouette legible at 168x94 px."
-      ]
-    },
-    linkedin: {
-      meta: "7 banned tokens stripped",
-      segments: [
-        "Make a ", { slop: "vibrant" }, " ", { slop: "futuristic" },
-        " LinkedIn infographic about API reliability with ", { slop: "glowing neon" },
-        " brains connected to gears, ", { slop: "intricate details" }, ", ",
-        { slop: "photorealistic" }, " ", { slop: "glassmorphism" },
-        " cards, bold red underlines, and ", { slop: "award-winning" },
-        " corporate tech style."
-      ],
-      issues: [
-        "Cluttered brain-and-gear pseudo-infographic communicates nothing concrete.",
-        "Bold red underlines and glassmorphism cards mimic low-trust AI carousel templates.",
-        "Thin glowing seams turn blocky under LinkedIn mobile JPEG compression.",
-        "No 4:5 mobile-scroll-stop framing or top negative space for an HTML/SVG headline."
-      ],
-      spec: "flat-vector / linkedin (4:5, 1080x1350)",
-      palette: ["#F2EFE9", "#1B4332", "#A64B2A"],
-      afterPrompt:
-        "Flat 2D Swiss editorial vector illustration in a 4:5 vertical composition (1080x1350) with a matte uncoated screenprint finish on stone linen paper (#F2EFE9). Reserve the top 28% as solid calm #F2EFE9 negative space for an external headline overlay. In the lower two-thirds, centered within an 8% outer margin, show a single clean industrial pressure valve connected to two straight horizontal pipes rendered in deep forest pine (#1B4332) with one closed gate disc in muted terracotta ochre (#A64B2A). Minimum 3 px uniform line weight, flat solid fills, zero gradients, zero shadows, zero glow. Keep the bottom-right 120x120 px corner clear for carousel controls. No text, no letters, no numbers, no labels, no logos, no UI chrome, no watermarks.",
-      audit: [
-        "Stripped 7 banned tokens including vibrant, glowing neon, and photorealistic.",
-        "Replaced brain/gear clutter and red underlines with one clear valve metaphor.",
-        "Enforced 4:5 ratio, 8% margin, bottom-right carousel clearance, and >=3 px strokes.",
-        "Zero-text clause verified; add concise headline via SVG or HTML overlay."
-      ]
-    },
-    "github-readme": {
-      meta: "8 banned tokens stripped",
-      segments: [
-        "Generate an ", { slop: "ultra-detailed" }, " ", { slop: "cinematic" }, " ",
-        { slop: "8k" }, " GitHub README banner with ", { slop: "unreal engine" },
-        " lighting, floating dark code windows, ", { slop: "glowing neon" },
-        " cyan streams, ", { slop: "lens flare" }, ", ", { slop: "holographic" },
-        " terminal text, and ", { slop: "masterpiece" }, " developer vibes."
-      ],
-      issues: [
-        "Floating fake code windows produce unreadable garbled text and scream boilerplate.",
-        "Transparent or neon-cyan edges look broken across GitHub light (#FFFFFF) and dark (#0D1117) modes.",
-        "Lens flare and unreal engine gloss kill engineering credibility.",
-        "No bounded matte canvas or calm title zone for an SVG repository lockup."
-      ],
-      spec: "schematic / github-readme (16:9, 1280x720)",
-      palette: ["#121417", "#EAE6DF", "#D97724"],
-      afterPrompt:
-        "Architectural orthographic schematic drawing inside a self-contained bounded 16:9 matte charcoal slate canvas (#121417) with a crisp 1.5 px border in uncoated bone white (#EAE6DF) inset slightly from the outer edge so it reads cleanly on both light (#FFFFFF) and dark (#0D1117) page backgrounds. Keep 8% internal padding. Reserve the left 42% as empty solid matte #121417 space for an external SVG repository title lockup. On the right side, draft a single clean orthographic packet router cross-section using uniform technical pen strokes (>=2.5 px) and sparse dashed construction guides in bone white (#EAE6DF), highlighting one active routing switch gate in matte safety amber (#D97724). Flat ambient lighting, zero gradients, zero glow, zero translucency. No text, no letters, no numbers, no labels, no logos, no code windows, no UI chrome, no watermarks.",
-      audit: [
-        "Stripped 8 banned buzzwords plus fake floating code windows and lens flare.",
-        "Bounded matte #121417 frame survives both GitHub light and dark themes cleanly.",
-        "Stroke floor (>=2.5 px) prevents aliasing across desktop and mobile README columns.",
-        "Zero-text clause enforced; pair with a static self-contained SVG title lockup."
-      ]
-    }
-  };
-
   var demoState = {
     style: "schematic",
     target: "youtube",
@@ -466,8 +406,31 @@
     var pal = PALETTES[slug] || PALETTES["swiss-blueprint"];
     customPalette.ground = pal.ground;
     customPalette.structure = pal.structure;
-    customPalette.accent = pal.accent;
-    customPalette.useAccent = pal.colors.length === 3;
+    if (pal.colors.length === 2) {
+      customPalette.useAccent = false;
+      customPalette.accent =
+        relativeLuminance(pal.ground) < 0.35 ? "#D97724" : "#B83227";
+    } else {
+      customPalette.useAccent = true;
+      customPalette.accent = pal.accent;
+    }
+  }
+
+  function getGuidePalette(groundHex) {
+    var candidates = [
+      { stroke: "#B83227", fill: "rgba(184, 50, 39, 0.16)" },
+      { stroke: "#FF7A6B", fill: "rgba(255, 122, 107, 0.22)" },
+      { stroke: "#FAF7F0", fill: "rgba(250, 247, 240, 0.18)" },
+      { stroke: "#14213D", fill: "rgba(20, 33, 61, 0.14)" }
+    ];
+    for (var i = 0; i < candidates.length; i += 1) {
+      if (contrastRatio(groundHex, candidates[i].stroke) >= 4.5) {
+        return candidates[i];
+      }
+    }
+    return relativeLuminance(groundHex) < 0.35
+      ? candidates[2]
+      : candidates[3];
   }
 
   function appendContrastLine(container, text) {
@@ -610,29 +573,36 @@
 
   function lintPromptText(rawText) {
     var stripped = [];
+    var seen = {};
     var cleaned = rawText;
+    var phrases = BANNED_TELLS.concat(BANNED_BUZZWORDS).sort(function (a, b) {
+      return b.length - a.length;
+    });
 
-    function stripList(list) {
-      list.forEach(function (phrase) {
-        var pattern = new RegExp("\\b" + escapeRegExp(phrase) + "\\b", "gi");
-        if (pattern.test(cleaned)) {
+    phrases.forEach(function (phrase) {
+      var pattern = new RegExp("\\b" + escapeRegExp(phrase) + "\\b", "gi");
+      if (pattern.test(cleaned)) {
+        var key = phrase.toLowerCase();
+        if (!seen[key]) {
+          seen[key] = true;
           stripped.push(phrase);
-          cleaned = cleaned.replace(pattern, " ");
         }
-      });
-    }
-
-    stripList(BANNED_BUZZWORDS);
-    stripList(BANNED_TELLS);
+        cleaned = cleaned.replace(pattern, " ");
+      }
+    });
 
     cleaned = cleaned
       .replace(/^(create|make|generate|design)\s+(a|an)\s+/i, "")
       .replace(/[,;:]+(\s*[,;:]+)+/g, ", ")
+      .replace(/\bwith\s*(?=[,.;]|$)/gi, " ")
+      .replace(/[,;:]+(\s*[,;:]+)+/g, ", ")
       .replace(/\s+\./g, ".")
+      .replace(/\s+,/g, ",")
       .replace(/\s{2,}/g, " ")
       .replace(/^[\s,.;:-]+|[\s,.;:-]+$/g, "")
       .replace(/\bwith\s+and\b/gi, " ")
-      .replace(/\b(a|an|of|with|and)\s*$/i, "")
+      .replace(/\b(a|an|of|with|and|in|on|for)\s*$/i, "")
+      .replace(/^[\s,.;:-]+|[\s,.;:-]+$/g, "")
       .trim();
 
     if (!cleaned || cleaned.length < 4) {
@@ -646,10 +616,21 @@
   }
 
   function wrapHeadlineLines(text, maxChars) {
-    var words = text.trim().split(/\s+/).filter(Boolean);
-    if (!words.length) {
+    var rawWords = text.trim().split(/\s+/).filter(Boolean);
+    if (!rawWords.length) {
       return [];
     }
+    var words = [];
+    rawWords.forEach(function (word) {
+      var remaining = word;
+      while (remaining.length > maxChars) {
+        words.push(remaining.slice(0, maxChars));
+        remaining = remaining.slice(maxChars);
+      }
+      if (remaining) {
+        words.push(remaining);
+      }
+    });
     var lines = [];
     var current = "";
     words.forEach(function (word) {
@@ -667,7 +648,7 @@
     if (current) {
       lines.push(current);
     }
-    return lines.slice(0, 2);
+    return lines;
   }
 
   function drawStyleArtwork(group, styleKey, pal, cx, cy, scale) {
@@ -833,13 +814,19 @@
     }
 
     var artGroup = svgEl("g", { "data-layer": "artwork" });
+    var isBadge = demoState.style === "badge-icon";
+    var artCx = isBadge ? tgt.w / 2 : tgt.subject.cx;
+    var artCy = isBadge ? tgt.h / 2 : tgt.subject.cy;
+    var artScale = isBadge
+      ? (Math.min(tgt.w, tgt.h) / 360) * 0.9
+      : tgt.subject.scale;
     drawStyleArtwork(
       artGroup,
       demoState.style,
       pal,
-      tgt.subject.cx,
-      tgt.subject.cy,
-      tgt.subject.scale
+      artCx,
+      artCy,
+      artScale
     );
     svg.appendChild(artGroup);
 
@@ -861,19 +848,28 @@
       }, demoState.target.toUpperCase()));
 
       var lines = wrapHeadlineLines(headline, overlay.maxChars);
+      var maxLen = lines.reduce(function (m, line) {
+        return Math.max(m, line.length);
+      }, 0);
+      var fontSize = lines.length >= 3
+        ? Math.round(overlay.size * 0.8)
+        : overlay.size;
+      if (maxLen > overlay.maxChars) {
+        fontSize = Math.max(14, Math.floor(fontSize * (overlay.maxChars / maxLen)));
+      }
       var textNode = svgEl("text", {
         x: overlay.x,
         y: overlay.y,
         fill: pal.structure,
         "font-family": "IBM Plex Sans, Helvetica Neue, Arial, sans-serif",
-        "font-size": overlay.size,
+        "font-size": fontSize,
         "font-weight": 700,
         "letter-spacing": "-0.8"
       });
       lines.forEach(function (line, idx) {
         var tspan = svgEl("tspan", {
           x: overlay.x,
-          dy: idx === 0 ? 0 : Math.round(overlay.size * 1.1)
+          dy: idx === 0 ? 0 : Math.round(fontSize * 1.1)
         }, line);
         textNode.appendChild(tspan);
       });
@@ -882,6 +878,7 @@
     }
 
     if (includeGuides && showZones) {
+      var guide = getGuidePalette(pal.ground);
       var zoneGroup = svgEl("g", { "data-layer": "safezones" });
       tgt.zones.forEach(function (z) {
         zoneGroup.appendChild(svgEl("rect", {
@@ -889,8 +886,8 @@
           y: z.y,
           width: z.w,
           height: z.h,
-          fill: z.outlineOnly ? "none" : "rgba(184, 50, 39, 0.16)",
-          stroke: "#B83227",
+          fill: z.outlineOnly ? "none" : guide.fill,
+          stroke: guide.stroke,
           "stroke-width": 2,
           "stroke-dasharray": "6 4"
         }));
@@ -898,7 +895,7 @@
           zoneGroup.appendChild(svgEl("text", {
             x: z.x + 8,
             y: z.y + 18,
-            fill: "#B83227",
+            fill: guide.stroke,
             "font-family": "IBM Plex Mono, ui-monospace, monospace",
             "font-size": 11,
             "font-weight": 700
@@ -922,6 +919,15 @@
     var tgtObj = TARGETS[demoState.target];
     var rawText = document.getElementById("demo-input").value;
     var showZones = document.getElementById("demo-safezones").checked;
+    var headlineInputEl = document.getElementById("demo-headline");
+    var headlineNoteEl = document.getElementById("demo-headline-note");
+    var isBadge = demoState.style === "badge-icon";
+    if (headlineInputEl) {
+      headlineInputEl.disabled = isBadge;
+    }
+    if (headlineNoteEl) {
+      headlineNoteEl.hidden = !isBadge;
+    }
     var linted = lintPromptText(rawText);
 
     document.getElementById("demo-preview-meta").textContent =
@@ -953,9 +959,10 @@
       ? "strict 2-color palette (" + palObj.ground + " ground, " + palObj.structure + " structure)"
       : "strict 3-color palette (" + palObj.ground + " ground, " + palObj.structure + " structure, " + palObj.accent + " accent)";
 
+    var finishArticle = /^[aeiou]/i.test(styleObj.finish) ? "an " : "a ";
     var builtPrompt =
-      styleObj.opening + " in a " + tgtObj.ratio + " composition (" + tgtObj.res + ") with a " +
-      styleObj.finish + " and " + paletteSentence + ". Focal subject: " + linted.subject + ". " +
+      styleObj.opening + " in a " + tgtObj.ratio + " composition (" + tgtObj.res + ") with " +
+      finishArticle + styleObj.finish + " and " + paletteSentence + ". Focal subject: " + linted.subject + ". " +
       "Craft rules: " + styleObj.craft + ". Safe zone: " + tgtObj.negSpace + " " +
       "No text, no letters, no numbers, no labels, no logos, no UI chrome, no watermarks.";
 
@@ -986,6 +993,15 @@
           "Contrast warning: Ground/Structure is " +
           structRatio.toFixed(1) + ":1 (< 4.5:1 WCAG AA)."
         );
+      }
+      if (customPalette.useAccent) {
+        var accentRatio = contrastRatio(palObj.ground, palObj.accent);
+        if (accentRatio < 3.0) {
+          auditItems.push(
+            "Contrast warning: Ground/Accent is " +
+            accentRatio.toFixed(1) + ":1 (< 3.0:1 graphical contrast)."
+          );
+        }
       }
       var neonHits = palObj.colors.filter(isHarshNeon);
       if (neonHits.length) {
@@ -1246,51 +1262,6 @@
     });
   }
 
-  function renderScenario(key) {
-    var scenario = SCENARIOS[key];
-    if (!scenario) {
-      return;
-    }
-
-    var beforeMeta = document.getElementById("before-meta");
-    var beforePrompt = document.getElementById("before-prompt");
-    var beforeIssues = document.getElementById("before-issues");
-    var afterSpec = document.getElementById("after-spec");
-    var afterSwatches = document.getElementById("after-swatches");
-    var afterPrompt = document.getElementById("after-prompt");
-    var afterAudit = document.getElementById("after-audit");
-
-    beforeMeta.textContent = scenario.meta;
-    beforePrompt.textContent = "";
-    scenario.segments.forEach(function (segment) {
-      if (typeof segment === "string") {
-        beforePrompt.appendChild(document.createTextNode(segment));
-      } else {
-        var span = document.createElement("span");
-        span.className = "slop-token";
-        span.textContent = segment.slop;
-        beforePrompt.appendChild(span);
-      }
-    });
-    renderList(beforeIssues, scenario.issues);
-
-    afterSpec.textContent = scenario.spec;
-    afterSwatches.textContent = "";
-    scenario.palette.forEach(function (hex) {
-      var chip = document.createElement("span");
-      chip.className = "swatch-chip";
-      var dot = document.createElement("span");
-      dot.className = "swatch-dot";
-      dot.style.backgroundColor = hex;
-      chip.appendChild(dot);
-      chip.appendChild(document.createTextNode(hex));
-      afterSwatches.appendChild(chip);
-    });
-
-    afterPrompt.textContent = scenario.afterPrompt;
-    renderList(afterAudit, scenario.audit);
-  }
-
   function syncPressedButtons(selector, attr, activeValue) {
     document.querySelectorAll(selector).forEach(function (btn) {
       btn.setAttribute("aria-pressed", btn.getAttribute(attr) === activeValue ? "true" : "false");
@@ -1378,7 +1349,7 @@
           syncCustomPaletteUi(false);
           renderDemo();
         });
-        hexEl.addEventListener("blur", function () {
+        function commitHexInput() {
           var normalized = normalizeHex(hexEl.value, true);
           if (normalized) {
             customPalette[entry.role] = normalized;
@@ -1388,6 +1359,13 @@
           hexEl.removeAttribute("aria-invalid");
           syncCustomPaletteUi(true);
           renderDemo();
+        }
+        hexEl.addEventListener("blur", commitHexInput);
+        hexEl.addEventListener("keydown", function (event) {
+          if (event.key === "Enter") {
+            event.preventDefault();
+            commitHexInput();
+          }
         });
       }
     });
@@ -1497,7 +1475,7 @@
     renderDemo();
   }
 
-  function initScenarios() {
+  function initTargetCopyButtons() {
     var targetCopyBtns = document.querySelectorAll(".mini-copy-btn[data-copy-target]");
     targetCopyBtns.forEach(function (btn) {
       var original = btn.textContent.trim();
@@ -1513,40 +1491,12 @@
         });
       });
     });
-
-    var scenarioBtns = Array.prototype.slice.call(document.querySelectorAll(".scenario-btn"));
-    if (!scenarioBtns.length) {
-      return;
-    }
-    scenarioBtns.forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var selected = btn.dataset.scenario;
-        scenarioBtns.forEach(function (other) {
-          other.setAttribute("aria-pressed", other === btn ? "true" : "false");
-        });
-        renderScenario(selected);
-      });
-    });
-
-    var copyAfterBtn = document.getElementById("copy-after-btn");
-    if (copyAfterBtn) {
-      copyAfterBtn.addEventListener("click", function () {
-        var promptText = document.getElementById("after-prompt").textContent;
-        writeClipboard(promptText).then(function () {
-          flashButton(copyAfterBtn, "Copied", "Copy Prompt");
-        }).catch(function () {
-          flashButton(copyAfterBtn, "Failed", "Copy Prompt");
-        });
-      });
-    }
-
-    renderScenario("youtube");
   }
 
   initDemoStudio();
   initBundleCopyButtons();
   initMiniCopyButtons();
   initTabs();
-  initScenarios();
+  initTargetCopyButtons();
   preloadAssets();
 }());
