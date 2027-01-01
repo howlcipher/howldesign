@@ -41,6 +41,7 @@ howldesign/
 │   ├── howldesign-compact.md      # Condensed core skill (<3,500 chars)
 │   └── manifest.json              # Machine-readable index for Go/CLI tools
 ├── docs/                          # Self-contained GitHub Pages site
+│   ├── favicon.ico                # Multi-size 16/32/48 favicon (generated)
 │   ├── index.html
 │   ├── styles.css
 │   ├── app.js
@@ -48,8 +49,10 @@ howldesign/
 │       ├── howldesign-portable.md # Synced copy fetched by Copy Full Skill
 │       ├── howldesign-compact.md  # Synced copy fetched by Copy Compact Skill
 │       ├── manifest.json          # Synced copy for direct Go/CLI download
-│       ├── og-card.png            # 1200x630 Swiss Blueprint social preview card
-│       └── apple-touch-icon.png   # 180x180 iOS/iMessage touch icon
+│       ├── favicon-32x32.png      # 32x32 PNG favicon (generated)
+│       ├── og-card.png            # 1200x630 Facebook/Discord share card
+│       ├── apple-touch-icon.png   # 180x180 iOS/iMessage touch icon
+│       └── examples/              # 3 real Before/After generated image pairs
 ├── tests/
 │   └── test_howldesign.py         # Automated validation and contract test suite
 └── .github/
@@ -72,6 +75,10 @@ howldesign/
 | `darkroom-carbon` | Darkroom Carbon | `#121417`, `#EAE6DF`, `#D97724` |
 | `editorial-ink` | Editorial Ink | `#FAF7F0`, `#18181B` |
 | `botanical-press` | Botanical Press | `#F2EFE9`, `#1B4332`, `#A64B2A` |
+| `cobalt-technical` | Cobalt Technical | `#EEF2F7`, `#0E3386`, `#C42E2E` |
+| `warm-newsprint` | Warm Newsprint | `#F6EFE2`, `#2B2520`, `#1E5B63` |
+| `midnight-blueprint` | Midnight Blueprint | `#0F1E36`, `#F2EFE9`, `#E0A422` |
+| `monolith-slate` | Monolith Slate | `#1B1F24`, `#ECEAE4` |
 
 ## Target Platforms
 

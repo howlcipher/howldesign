@@ -19,9 +19,11 @@
   <meta property="og:image:alt" content="howldesign Swiss Blueprint preview card showing Anti-Slop Visual Design Skill" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="howldesign — Anti-Slop Visual Design Skill" />
-  <meta name="twitter:description" content="Portable anti-slop rules, live SVG demo studio, and installs for 8 chatbot and CLI platforms." />
+  <meta name="twitter:description" content="Portable anti-slop rules, 8 matte palettes, 3 Before/After generated image pairs, and installs for 8 chatbot and CLI platforms." />
   <meta name="twitter:image" content="https://howlcipher.github.io/howldesign/assets/og-card.png" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' fill='%23F4F1EA' stroke='%2314213D' stroke-width='2.5'/%3E%3Cline x1='2' y1='16' x2='30' y2='16' stroke='%2314213D' stroke-width='1.5' stroke-dasharray='3 2'/%3E%3Cline x1='16' y1='2' x2='16' y2='30' stroke='%2314213D' stroke-width='1.5' stroke-dasharray='3 2'/%3E%3Crect x='7' y='7' width='11' height='11' fill='%2314213D'/%3E%3Crect x='19' y='19' width='6' height='6' fill='%23B83227'/%3E%3C/svg%3E" />
+  <meta name="twitter:image:alt" content="howldesign Swiss Blueprint preview card showing Anti-Slop Visual Design Skill" />
+  <link rel="icon" href="./favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="https://howlcipher.github.io/howldesign/assets/apple-touch-icon.png" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
@@ -55,12 +57,12 @@
       <div class="container">
         <p class="eyebrow">
           <span class="accent-rule" aria-hidden="true"></span>
-          SPEC 1.1.0 / MOBILE-FIRST DESIGN SKILL
+          SPEC 1.2.0 / MOBILE-FIRST DESIGN SKILL
         </p>
         <h1>Stop generating glossy AI slop.</h1>
         <p class="hero-lead">
           AI graphics look fake when prompts ask for hype adjectives (<em>cinematic</em>, <em>8k</em>, <em>glowing neon</em>)
-          instead of craft constraints. <strong>howldesign</strong> enforces four style lanes, four 2-to-3 color matte
+          instead of craft constraints. <strong>howldesign</strong> enforces four style lanes, eight 2-to-3 color matte
           palettes, zero text inside generated images, and exact safe-zone specs across nine publishing targets.
         </p>
 
@@ -169,6 +171,37 @@
                     <span class="swatch-dot" style="background:#A64B2A"></span>
                   </span>
                   <span>Botanical Press</span>
+                </button>
+                <button type="button" class="chip-btn palette-chip" data-demo-palette="cobalt-technical" aria-pressed="false">
+                  <span class="chip-dots" aria-hidden="true">
+                    <span class="swatch-dot" style="background:#EEF2F7"></span>
+                    <span class="swatch-dot" style="background:#0E3386"></span>
+                    <span class="swatch-dot" style="background:#C42E2E"></span>
+                  </span>
+                  <span>Cobalt Technical</span>
+                </button>
+                <button type="button" class="chip-btn palette-chip" data-demo-palette="warm-newsprint" aria-pressed="false">
+                  <span class="chip-dots" aria-hidden="true">
+                    <span class="swatch-dot" style="background:#F6EFE2"></span>
+                    <span class="swatch-dot" style="background:#2B2520"></span>
+                    <span class="swatch-dot" style="background:#1E5B63"></span>
+                  </span>
+                  <span>Warm Newsprint</span>
+                </button>
+                <button type="button" class="chip-btn palette-chip" data-demo-palette="midnight-blueprint" aria-pressed="false">
+                  <span class="chip-dots" aria-hidden="true">
+                    <span class="swatch-dot" style="background:#0F1E36"></span>
+                    <span class="swatch-dot" style="background:#F2EFE9"></span>
+                    <span class="swatch-dot" style="background:#E0A422"></span>
+                  </span>
+                  <span>Midnight Blueprint</span>
+                </button>
+                <button type="button" class="chip-btn palette-chip" data-demo-palette="monolith-slate" aria-pressed="false">
+                  <span class="chip-dots" aria-hidden="true">
+                    <span class="swatch-dot" style="background:#1B1F24"></span>
+                    <span class="swatch-dot" style="background:#ECEAE4"></span>
+                  </span>
+                  <span>Monolith Slate</span>
                 </button>
               </div>
             </div>
@@ -611,57 +644,210 @@ return json.NewDecoder(resp.Body).Decode(&amp;m)</code></pre>
       <div class="container">
         <div class="section-header">
           <p class="section-tag">SECTION 03</p>
-          <h2>Before / After Prompt Linter</h2>
+          <h2>Before / After Generated Image Showcase</h2>
           <p class="section-lead">
-            Compare three classic slop requests side-by-side with their linted <code>howldesign</code> outputs.
+            Three real side-by-side pairs generated with the same image model: left shows the raw unlinted prompt,
+            right shows the output after running <code>howldesign</code>.
           </p>
         </div>
 
-        <div class="scenario-bar" role="group" aria-label="Select platform example">
-          <button type="button" class="scenario-btn" data-scenario="youtube" aria-pressed="true">
-            YouTube Thumbnail (16:9)
-          </button>
-          <button type="button" class="scenario-btn" data-scenario="linkedin" aria-pressed="false">
-            LinkedIn Post (4:5)
-          </button>
-          <button type="button" class="scenario-btn" data-scenario="github-readme" aria-pressed="false">
-            GitHub README Banner (16:9)
-          </button>
-        </div>
-
-        <div class="compare-grid">
-          <article class="compare-card compare-before">
-            <div class="compare-card-head">
-              <span class="badge badge-bad">BEFORE: SLOP PROMPT</span>
-              <span id="before-meta" class="compare-meta">10 banned tokens</span>
+        <div class="showcase-stack">
+          <section class="showcase-pair" aria-labelledby="pair-yt-title">
+            <div class="showcase-pair-head">
+              <h3 id="pair-yt-title">01 &middot; YouTube Thumbnail (16:9, 1280x720)</h3>
+              <span class="compare-meta">10 banned tokens stripped &middot; flat-vector + swiss-blueprint</span>
             </div>
-            <p id="before-prompt" class="before-prompt-text"></p>
-            <h3>What Triggers Slop</h3>
-            <ul id="before-issues" class="audit-list audit-bad"></ul>
-          </article>
+            <div class="compare-grid">
+              <article class="compare-card compare-before">
+                <div class="compare-card-head">
+                  <span class="badge badge-bad">BEFORE: RAW PROMPT</span>
+                  <span class="compare-meta">10 slop tokens</span>
+                </div>
+                <figure class="showcase-figure">
+                  <img
+                    src="./assets/examples/youtube-before.jpg"
+                    width="800"
+                    height="450"
+                    alt="Raw AI-generated YouTube thumbnail with glowing neon purple server rack, floating fake graphs, red clickbait arrow, and glossy 10X FASTER badge"
+                  />
+                </figure>
+                <p class="before-prompt-text">
+                  Create a <span class="slop-token">cinematic</span>, <span class="slop-token">hyper-realistic</span> <span class="slop-token">8k</span> YouTube thumbnail of a <span class="slop-token">glowing neon</span> <span class="slop-token">futuristic</span> server rack with <span class="slop-token">intricate details</span>, <span class="slop-token">volumetric lighting</span>, purple and blue gradient background, floating <span class="slop-token">holographic</span> graphs, bold red arrow pointing to a warped badge saying &ldquo;10X FASTER&rdquo;, <span class="slop-token">trending on ArtStation</span>, <span class="slop-token">masterpiece</span>.
+                </p>
+                <ul class="audit-list audit-bad">
+                  <li>Neon purple haze, fake holographic charts, and clickbait arrow read instantly as slop.</li>
+                  <li>Baked-in glossy badge text leaves zero room for clean SVG typography.</li>
+                  <li>Bottom-right YouTube timestamp pill collides with busy cables and glow.</li>
+                </ul>
+              </article>
 
-          <article class="compare-card compare-after">
-            <div class="compare-card-head">
-              <span class="badge badge-good">AFTER: HOWLDESIGN OUTPUT</span>
-              <button type="button" id="copy-after-btn" class="mini-copy-btn">Copy Prompt</button>
+              <article class="compare-card compare-after">
+                <div class="compare-card-head">
+                  <span class="badge badge-good">AFTER: HOWLDESIGN SKILL</span>
+                  <button type="button" class="mini-copy-btn" data-copy-target="pair-yt-prompt">Copy Prompt</button>
+                </div>
+                <figure class="showcase-figure">
+                  <img
+                    src="./assets/examples/youtube-after.jpg"
+                    width="800"
+                    height="450"
+                    alt="Minimalist 2D Swiss editorial server tower in Prussian navy with one vermilion intake bar on warm uncoated drafting paper, leaving empty negative space on left and bottom-right"
+                  />
+                </figure>
+                <div class="spec-row">
+                  <div>
+                    <span class="spec-label">Style / Target</span>
+                    <p class="spec-value">flat-vector / youtube</p>
+                  </div>
+                  <div>
+                    <span class="spec-label">Palette (3 Hex)</span>
+                    <div class="swatch-strip">
+                      <span class="swatch-chip"><span class="swatch-dot" style="background:#F4F1EA"></span>#F4F1EA</span>
+                      <span class="swatch-chip"><span class="swatch-dot" style="background:#14213D"></span>#14213D</span>
+                      <span class="swatch-chip"><span class="swatch-dot" style="background:#B83227"></span>#B83227</span>
+                    </div>
+                  </div>
+                </div>
+                <pre class="after-prompt-box"><code id="pair-yt-prompt">Flat 2D Swiss editorial vector illustration in a 16:9 composition (1280x720) with a matte screenprint finish on warm uncoated drafting paper (#F4F1EA). Reserve the left 42% as empty matte #F4F1EA negative space for an external SVG headline overlay. On the right center, draw a single minimalist orthographic server tower in solid Prussian drafting navy (#14213D) with one clean horizontal intake bar in matte vermilion ink (#B83227). Keep the bottom-right corner completely empty #F4F1EA paper. Hard flat edges, zero gradients, zero shadows, zero glow. No text, no letters, no numbers, no labels, no arrows, no graphs, no logos, no UI chrome, no watermarks.</code></pre>
+                <ul class="audit-list audit-good">
+                  <li>Zero embedded text, zero hype tokens, crisp silhouette legible at 168x94 px.</li>
+                  <li>Left 42% and bottom-right 220x90 px timestamp corner stay completely calm.</li>
+                </ul>
+              </article>
             </div>
+          </section>
 
-            <div class="spec-row">
-              <div>
-                <span class="spec-label">Style / Target</span>
-                <p id="after-spec" class="spec-value"></p>
-              </div>
-              <div>
-                <span class="spec-label">Palette (2-3 Hex Max)</span>
-                <div id="after-swatches" class="swatch-strip" aria-label="Selected palette hex colors"></div>
-              </div>
+          <section class="showcase-pair" aria-labelledby="pair-li-title">
+            <div class="showcase-pair-head">
+              <h3 id="pair-li-title">02 &middot; LinkedIn Post (4:5, 1080x1350)</h3>
+              <span class="compare-meta">7 banned tokens stripped &middot; flat-vector + botanical-press</span>
             </div>
+            <div class="compare-grid">
+              <article class="compare-card compare-before">
+                <div class="compare-card-head">
+                  <span class="badge badge-bad">BEFORE: RAW PROMPT</span>
+                  <span class="compare-meta">7 slop tokens</span>
+                </div>
+                <figure class="showcase-figure showcase-figure-portrait">
+                  <img
+                    src="./assets/examples/linkedin-before.jpg"
+                    width="640"
+                    height="800"
+                    loading="lazy"
+                    alt="Cluttered futuristic LinkedIn API reliability infographic featuring two glowing neon brains wired to gears, glassmorphism cards, and bold red underlines"
+                  />
+                </figure>
+                <p class="before-prompt-text">
+                  Make a <span class="slop-token">vibrant</span> <span class="slop-token">futuristic</span> LinkedIn infographic about API reliability with <span class="slop-token">glowing neon</span> brains connected to gears, <span class="slop-token">intricate details</span>, <span class="slop-token">photorealistic</span> <span class="slop-token">glassmorphism</span> cards, bold red underlines, and <span class="slop-token">award-winning</span> corporate tech style.
+                </p>
+                <ul class="audit-list audit-bad">
+                  <li>Brain-and-gear pseudo-infographic adds zero real information on a phone scroll.</li>
+                  <li>Tiny glowing card text and bold red underlines turn muddy under mobile JPEG compression.</li>
+                </ul>
+              </article>
 
-            <pre class="after-prompt-box"><code id="after-prompt"></code></pre>
+              <article class="compare-card compare-after">
+                <div class="compare-card-head">
+                  <span class="badge badge-good">AFTER: HOWLDESIGN SKILL</span>
+                  <button type="button" class="mini-copy-btn" data-copy-target="pair-li-prompt">Copy Prompt</button>
+                </div>
+                <figure class="showcase-figure showcase-figure-portrait">
+                  <img
+                    src="./assets/examples/linkedin-after.jpg"
+                    width="640"
+                    height="800"
+                    loading="lazy"
+                    alt="Clean 2D flat editorial illustration of an industrial pressure valve and horizontal pipes in deep forest pine with a terracotta ochre gate disc on warm stone linen paper"
+                  />
+                </figure>
+                <div class="spec-row">
+                  <div>
+                    <span class="spec-label">Style / Target</span>
+                    <p class="spec-value">flat-vector / linkedin</p>
+                  </div>
+                  <div>
+                    <span class="spec-label">Palette (3 Hex)</span>
+                    <div class="swatch-strip">
+                      <span class="swatch-chip"><span class="swatch-dot" style="background:#F2EFE9"></span>#F2EFE9</span>
+                      <span class="swatch-chip"><span class="swatch-dot" style="background:#1B4332"></span>#1B4332</span>
+                      <span class="swatch-chip"><span class="swatch-dot" style="background:#A64B2A"></span>#A64B2A</span>
+                    </div>
+                  </div>
+                </div>
+                <pre class="after-prompt-box"><code id="pair-li-prompt">Flat 2D Swiss editorial vector illustration in a 4:5 vertical portrait composition (1080x1350) with a matte uncoated screenprint finish on stone linen paper (#F2EFE9). Keep the top 28% completely empty solid calm #F2EFE9 negative space. In the lower two-thirds, centered with generous outer margins, show a single clean industrial pressure valve connected to two straight horizontal pipes rendered in solid deep forest pine (#1B4332) with one closed gate disc in muted terracotta ochre (#A64B2A). Thick uniform geometric shapes, flat solid fills, zero gradients, zero shadows, zero glow. No text, no letters, no numbers, no labels, no logos, no UI chrome, no watermarks.</code></pre>
+                <ul class="audit-list audit-good">
+                  <li>One bold metaphor stops the scroll cleanly on bright mobile screens.</li>
+                  <li>Top 28% reserved for crisp external HTML/SVG thesis text; zero embedded glyphs.</li>
+                </ul>
+              </article>
+            </div>
+          </section>
 
-            <h3>Slop Audit</h3>
-            <ul id="after-audit" class="audit-list audit-good"></ul>
-          </article>
+          <section class="showcase-pair" aria-labelledby="pair-gh-title">
+            <div class="showcase-pair-head">
+              <h3 id="pair-gh-title">03 &middot; GitHub README Banner (16:9, 1280x720)</h3>
+              <span class="compare-meta">8 banned tokens stripped &middot; schematic + darkroom-carbon</span>
+            </div>
+            <div class="compare-grid">
+              <article class="compare-card compare-before">
+                <div class="compare-card-head">
+                  <span class="badge badge-bad">BEFORE: RAW PROMPT</span>
+                  <span class="compare-meta">8 slop tokens</span>
+                </div>
+                <figure class="showcase-figure">
+                  <img
+                    src="./assets/examples/readme-before.jpg"
+                    width="800"
+                    height="450"
+                    loading="lazy"
+                    alt="Glossy dark GitHub README banner filled with floating fake code windows, garbled terminal text, glowing neon cyan streams, and lens flare"
+                  />
+                </figure>
+                <p class="before-prompt-text">
+                  Generate an <span class="slop-token">ultra-detailed</span> <span class="slop-token">cinematic</span> <span class="slop-token">8k</span> GitHub README banner with <span class="slop-token">unreal engine</span> lighting, floating dark code windows, <span class="slop-token">glowing neon</span> cyan streams, <span class="slop-token">lens flare</span>, <span class="slop-token">holographic</span> terminal text, and <span class="slop-token">masterpiece</span> developer vibes.
+                </p>
+                <ul class="audit-list audit-bad">
+                  <li>Floating code windows fill the banner with unreadable gibberish syntax.</li>
+                  <li>Glowing cyan lens flare looks identical to thousands of generated template repos.</li>
+                </ul>
+              </article>
+
+              <article class="compare-card compare-after">
+                <div class="compare-card-head">
+                  <span class="badge badge-good">AFTER: HOWLDESIGN SKILL</span>
+                  <button type="button" class="mini-copy-btn" data-copy-target="pair-gh-prompt">Copy Prompt</button>
+                </div>
+                <figure class="showcase-figure">
+                  <img
+                    src="./assets/examples/readme-after.jpg"
+                    width="800"
+                    height="450"
+                    loading="lazy"
+                    alt="Bounded matte charcoal slate orthographic network packet router schematic in bone white linework with one safety amber switch gate and clean empty left title zone"
+                  />
+                </figure>
+                <div class="spec-row">
+                  <div>
+                    <span class="spec-label">Style / Target</span>
+                    <p class="spec-value">schematic / github-readme</p>
+                  </div>
+                  <div>
+                    <span class="spec-label">Palette (3 Hex)</span>
+                    <div class="swatch-strip">
+                      <span class="swatch-chip"><span class="swatch-dot" style="background:#121417"></span>#121417</span>
+                      <span class="swatch-chip"><span class="swatch-dot" style="background:#EAE6DF"></span>#EAE6DF</span>
+                      <span class="swatch-chip"><span class="swatch-dot" style="background:#D97724"></span>#D97724</span>
+                    </div>
+                  </div>
+                </div>
+                <pre class="after-prompt-box"><code id="pair-gh-prompt">Architectural orthographic schematic drawing inside a bounded 16:9 matte charcoal slate canvas (#121417) framed by a thin crisp border in uncoated bone white (#EAE6DF) inset 4% from the outer edges. Keep the entire left 42% completely empty solid matte #121417 space. On the right side, draft a single clean orthographic network packet router cross-section using uniform technical pen strokes and sparse dashed construction guides in uncoated bone white (#EAE6DF), highlighting one active routing switch gate in solid matte safety amber (#D97724). Flat ambient lighting, zero gradients, zero glow, zero translucency. No text, no letters, no numbers, no labels, no logos, no code windows, no UI chrome, no watermarks.</code></pre>
+                <ul class="audit-list audit-good">
+                  <li>Bounded matte frame works cleanly on both GitHub light (#FFFFFF) and dark (#0D1117).</li>
+                  <li>Real engineering drawing aesthetic with zero garbled terminal text or neon haze.</li>
+                </ul>
+              </article>
+            </div>
+          </section>
         </div>
       </div>
     </section>
@@ -701,7 +887,7 @@ return json.NewDecoder(resp.Body).Decode(&amp;m)</code></pre>
           </div>
 
           <div>
-            <h3>4 Curated Palettes</h3>
+            <h3>8 Curated Palettes</h3>
             <div class="palette-grid">
               <article class="palette-card">
                 <div class="palette-swatches">
@@ -740,6 +926,45 @@ return json.NewDecoder(resp.Body).Decode(&amp;m)</code></pre>
                 </div>
                 <p><strong>Botanical Press</strong> <code>botanical-press</code></p>
                 <p class="hex-line">#F2EFE9 &middot; #1B4332 &middot; #A64B2A</p>
+              </article>
+
+              <article class="palette-card">
+                <div class="palette-swatches">
+                  <span class="swatch-block" style="background:#EEF2F7" title="#EEF2F7"></span>
+                  <span class="swatch-block" style="background:#0E3386" title="#0E3386"></span>
+                  <span class="swatch-block" style="background:#C42E2E" title="#C42E2E"></span>
+                </div>
+                <p><strong>Cobalt Technical</strong> <code>cobalt-technical</code></p>
+                <p class="hex-line">#EEF2F7 &middot; #0E3386 &middot; #C42E2E</p>
+              </article>
+
+              <article class="palette-card">
+                <div class="palette-swatches">
+                  <span class="swatch-block" style="background:#F6EFE2" title="#F6EFE2"></span>
+                  <span class="swatch-block" style="background:#2B2520" title="#2B2520"></span>
+                  <span class="swatch-block" style="background:#1E5B63" title="#1E5B63"></span>
+                </div>
+                <p><strong>Warm Newsprint</strong> <code>warm-newsprint</code></p>
+                <p class="hex-line">#F6EFE2 &middot; #2B2520 &middot; #1E5B63</p>
+              </article>
+
+              <article class="palette-card">
+                <div class="palette-swatches">
+                  <span class="swatch-block" style="background:#0F1E36" title="#0F1E36"></span>
+                  <span class="swatch-block" style="background:#F2EFE9" title="#F2EFE9"></span>
+                  <span class="swatch-block" style="background:#E0A422" title="#E0A422"></span>
+                </div>
+                <p><strong>Midnight Blueprint</strong> <code>midnight-blueprint</code></p>
+                <p class="hex-line">#0F1E36 &middot; #F2EFE9 &middot; #E0A422</p>
+              </article>
+
+              <article class="palette-card">
+                <div class="palette-swatches">
+                  <span class="swatch-block" style="background:#1B1F24" title="#1B1F24"></span>
+                  <span class="swatch-block" style="background:#ECEAE4" title="#ECEAE4"></span>
+                </div>
+                <p><strong>Monolith Slate</strong> <code>monolith-slate</code></p>
+                <p class="hex-line">#1B1F24 &middot; #ECEAE4</p>
               </article>
             </div>
           </div>

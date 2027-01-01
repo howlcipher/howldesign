@@ -37,6 +37,18 @@ EXPECTED_PALETTES = (
     "darkroom-carbon",
     "editorial-ink",
     "botanical-press",
+    "cobalt-technical",
+    "warm-newsprint",
+    "midnight-blueprint",
+    "monolith-slate",
+)
+SHOWCASE_IMAGES = (
+    "docs/assets/examples/youtube-before.jpg",
+    "docs/assets/examples/youtube-after.jpg",
+    "docs/assets/examples/linkedin-before.jpg",
+    "docs/assets/examples/linkedin-after.jpg",
+    "docs/assets/examples/readme-before.jpg",
+    "docs/assets/examples/readme-after.jpg",
 )
 MANDATORY_BUZZWORDS = (
     "cinematic",
@@ -82,11 +94,13 @@ class TestHowlDesignCore(unittest.TestCase):
             "docs/app.js",
             "docs/assets/howldesign-portable.md",
             "docs/assets/howldesign-compact.md",
+            "docs/favicon.ico",
             "docs/assets/manifest.json",
+            "docs/assets/favicon-32x32.png",
             "docs/assets/og-card.png",
             "docs/assets/apple-touch-icon.png",
             ".github/workflows/build-portable.yml",
-        )
+        ) + SHOWCASE_IMAGES
         for rel in required:
             with self.subTest(path=rel):
                 self.assertTrue((REPO_ROOT / rel).is_file(), f"Missing {rel}")
@@ -171,7 +185,7 @@ class TestTargetsAndPalettes(unittest.TestCase):
             with self.assertRaises(ValueError):
                 build_portable.parse_target_file(bad_path)
 
-    def test_palettes_have_four_entries_and_two_to_three_hex_colors(
+    def test_palettes_have_eight_entries_and_two_to_three_hex_colors(
         self,
     ) -> None:
         palettes = build_portable.parse_palettes_file(
@@ -277,7 +291,7 @@ class TestBundlerAndManifest(unittest.TestCase):
         self.assertEqual(len(manifest["rules"]), 2)
         self.assertEqual(len(manifest["styles"]), 4)
         self.assertEqual(len(manifest["targets"]), 9)
-        self.assertEqual(len(manifest["palettes"]), 4)
+        self.assertEqual(len(manifest["palettes"]), 8)
 
         for section in ("rules", "styles", "targets", "palettes"):
             for entry in manifest[section]:
@@ -370,6 +384,19 @@ class TestDocsSite(unittest.TestCase):
         self.assertIn("./assets/howldesign-portable.md", html)
         self.assertIn("./assets/howldesign-compact.md", html)
         self.assertIn("./assets/manifest.json", html)
+        self.assertIn("./favicon.ico", html)
+        self.assertIn("./assets/favicon-32x32.png", html)
+        for img_rel in SHOWCASE_IMAGES:
+            short_rel = "./" + img_rel.removeprefix("docs/")
+            with self.subTest(showcase=short_rel):
+                self.assertIn(short_rel, html)
+                raw_jpg = (REPO_ROOT / img_rel).read_bytes()
+                self.assertEqual(raw_jpg[:3], b"\xff\xd8\xff")
+        for pal_slug in EXPECTED_PALETTES:
+            with self.subTest(palette=pal_slug):
+                self.assertIn(pal_slug, html)
+        ico_raw = (REPO_ROOT / "docs" / "favicon.ico").read_bytes()
+        self.assertEqual(ico_raw[:4], b"\x00\x00\x01\x00")
         self.assertIn(zip_url, html)
         self.assertIn(f'property="og:url" content="{og_url}"', html)
         self.assertIn('property="og:site_name" content="howldesign"', html)
@@ -388,9 +415,11 @@ class TestDocsSite(unittest.TestCase):
         )
         og_path = REPO_ROOT / "docs" / "assets" / "og-card.png"
         icon_path = REPO_ROOT / "docs" / "assets" / "apple-touch-icon.png"
+        fav_path = REPO_ROOT / "docs" / "assets" / "favicon-32x32.png"
         for img_path, expected_dims in (
             (og_path, (1200, 630)),
             (icon_path, (180, 180)),
+            (fav_path, (32, 32)),
         ):
             with self.subTest(image=img_path.name):
                 raw = img_path.read_bytes()

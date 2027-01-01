@@ -24,6 +24,10 @@ Anti-slop visual prompt architect. Never output generic glossy AI imagery.
 - `darkroom-carbon` (Darkroom Carbon): #121417 #EAE6DF #D97724
 - `editorial-ink` (Editorial Ink): #FAF7F0 #18181B
 - `botanical-press` (Botanical Press): #F2EFE9 #1B4332 #A64B2A
+- `cobalt-technical` (Cobalt Technical): #EEF2F7 #0E3386 #C42E2E
+- `warm-newsprint` (Warm Newsprint): #F6EFE2 #2B2520 #1E5B63
+- `midnight-blueprint` (Midnight Blueprint): #0F1E36 #F2EFE9 #E0A422
+- `monolith-slate` (Monolith Slate): #1B1F24 #ECEAE4
 
 ## Targets
 | Target | Ratio/Res | Safe Zone |

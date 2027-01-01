@@ -2,6 +2,14 @@
 
 All notable changes to `howldesign` are recorded in this file.
 
+## 1.2.0 (2027-01-01)
+
+### Added
+- **8 Curated WCAG-AA Palettes (`palettes/palettes.md`, `SKILL.md`, `AGENTS.md`, `dist/`, `docs/`):** Added `cobalt-technical`, `warm-newsprint`, `midnight-blueprint`, and `monolith-slate` alongside the original 4 palettes. Compact bundle remains strictly under 3,500 chars (`3,059/3,500`).
+- **Tool-Generated Branding & Share Card (`docs/favicon.ico`, `docs/assets/favicon-32x32.png`, `docs/assets/apple-touch-icon.png`, `docs/assets/og-card.png`):** Generated the Swiss Blueprint emblem and orthographic precision drafting schematic with `image-generator`, exporting multi-size `favicon.ico`, `32x32` PNG favicon, `180x180` Apple touch icon, and a `1200x630` Facebook/Discord OpenGraph share card.
+- **3 Real Before/After Visual Showcase Pairs (`docs/assets/examples/*.jpg`, `docs/index.html`):** Rendered all three complete side-by-side pairs simultaneously on the page (`youtube`, `linkedin`, `github-readme` = 6 generated images comparing raw slop prompts against `howldesign`-linted outputs with copyable prompts and Slop Audits).
+- **Tests (`tests/test_howldesign.py`):** Expanded palette expectations to 8 and verified ICO magic bytes, `32x32` / `180x180` / `1200x630` PNG headers, JPEG SOI headers across all 6 showcase images, and HTML references.
+
 ## 1.1.1 (2027-01-01)
 
 ### Fixed
