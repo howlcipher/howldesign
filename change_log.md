@@ -2,6 +2,17 @@
 
 All notable changes to `howldesign` are recorded in this file.
 
+## 1.2.2 (2027-01-01)
+
+### Fixed
+- **SVG safe-zone & `badge-icon` geometry (`docs/app.js`):** Adjusted `linkedin` and `blog` overlay/subject framing so zero overlay or artwork elements spill outside safe-crop frames or touch `NEXT` hazard pills; centered `badge-icon` artwork automatically and disabled `#demo-headline` with `#demo-headline-note` when `badge-icon` is active.
+- **Headline wrapping (`docs/app.js`):** Replaced silent 2-line truncation in `wrapHeadlineLines` with up to 3 lines, chunking for overlong words, and proportional font scaling so 42-char headlines stay intact and inside reserved negative space.
+- **Prompt linter & grammar (`docs/app.js`):** Expanded multi-word `BANNED_TELLS` (sorted longest-first before `BANNED_BUZZWORDS`, deduplicated) to strip leaked phrases from all 3 presets (`brains`, `cards`, `style`, `lighting`, `streams`, `terminal text`) cleanly, removed dangling `with` clauses, and fixed `"a uncoated"` to `"an uncoated"` for `hand-inked`.
+- **Safe-zone guide contrast (`docs/app.js`):** Added `getGuidePalette(groundHex)` so dashed UI guides adapt with readable contrast on dark (`darkroom-carbon`, `midnight-blueprint`) and vermilion custom grounds.
+- **Custom palette UX & audit parity (`docs/app.js`):** Seeded a distinct matte accent (`#D97724` dark / `#B83227` light) when opening from 2-color palettes, added `Enter`-key commit for 3-digit hex expansion, and mirrored Ground/Accent `< 3.0:1` warnings inside the Live Slop Audit.
+- **Dead code & 360px mobile overflow (`docs/app.js`, `docs/styles.css`, `docs/index.html`):** Removed orphaned `SCENARIOS` / `renderScenario`, renamed `initScenarios` to `initTargetCopyButtons`, wrapped long inline `p code, li code` to eliminate `360px` overflow in `tab-opencode` and `tab-codex`, removed em-dashes from `docs/index.html`, and bumped eyebrow to `SPEC 1.2.2`.
+- **Tests (`tests/test_howldesign.py`):** Asserted `demo-headline-note`, zero `\u2014` em-dashes, zero stale `4 palettes` copy, `getGuidePalette`, and removal of `SCENARIOS` / `renderScenario`.
+
 ## 1.2.1 (2027-01-01)
 
 ### Added

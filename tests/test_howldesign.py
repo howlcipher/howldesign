@@ -446,6 +446,7 @@ class TestDocsSite(unittest.TestCase):
             "custom-copy-hex-btn",
             "custom-contrast-status",
             "demo-input",
+            "demo-headline-note",
             "demo-svg-host",
             "copy-full-btn",
             "copy-compact-btn",
@@ -466,6 +467,8 @@ class TestDocsSite(unittest.TestCase):
             with self.subTest(platform=platform):
                 self.assertIn(f'id="tab-{platform}"', html)
                 self.assertIn(f'id="panel-{platform}"', html)
+        self.assertNotIn("\u2014", html)
+        self.assertNotIn("4 palettes", html)
         self.assertNotRegex(html, r'<script[^>]+src=["\']https?://')
         self.assertNotRegex(
             html, r'<link[^>]+rel=["\']stylesheet["\'][^>]+href=["\']https?://'
@@ -490,6 +493,9 @@ class TestDocsSite(unittest.TestCase):
         self.assertIn("contrastRatio", js)
         self.assertIn("isHarshNeon", js)
         self.assertIn("getActivePalette", js)
+        self.assertIn("getGuidePalette", js)
+        self.assertNotIn("renderScenario", js)
+        self.assertNotIn("var SCENARIOS", js)
         self.assertIn("ClipboardItem", js)
         self.assertIn("setSelectionRange", js)
         self.assertIn("preloadAssets", js)

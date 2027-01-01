@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>howldesign — Anti-Slop Visual Design Skill</title>
+  <title>howldesign - Anti-Slop Visual Design Skill</title>
   <meta name="description" content="Try howldesign live in your browser, download CLI bundles or manifest.json, and install across ChatGPT, Claude, Gemini, Claude Code, OpenCode, Codex, AGY, and Go." />
   <link rel="canonical" href="https://howlcipher.github.io/howldesign/" />
   <meta property="og:url" content="https://howlcipher.github.io/howldesign/" />
   <meta property="og:site_name" content="howldesign" />
-  <meta property="og:title" content="howldesign — Anti-Slop Visual Design Skill" />
+  <meta property="og:title" content="howldesign - Anti-Slop Visual Design Skill" />
   <meta property="og:description" content="Interactive anti-slop prompt linter, live SVG safe-zone preview, and one-tap installs for ChatGPT, Claude, Gemini, Claude Code, OpenCode, Codex, AGY, and Go." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://howlcipher.github.io/howldesign/assets/og-card.png" />
@@ -18,7 +18,7 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="howldesign Swiss Blueprint preview card showing Anti-Slop Visual Design Skill" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="howldesign — Anti-Slop Visual Design Skill" />
+  <meta name="twitter:title" content="howldesign - Anti-Slop Visual Design Skill" />
   <meta name="twitter:description" content="Portable anti-slop rules, 8 matte palettes, 3 Before/After generated image pairs, and installs for 8 chatbot and CLI platforms." />
   <meta name="twitter:image" content="https://howlcipher.github.io/howldesign/assets/og-card.png" />
   <meta name="twitter:image:alt" content="howldesign Swiss Blueprint preview card showing Anti-Slop Visual Design Skill" />
@@ -57,13 +57,13 @@
       <div class="container">
         <p class="eyebrow">
           <span class="accent-rule" aria-hidden="true"></span>
-          SPEC 1.2.0 / MOBILE-FIRST DESIGN SKILL
+          SPEC 1.2.2 / MOBILE-FIRST DESIGN SKILL
         </p>
         <h1>Stop generating glossy AI slop.</h1>
         <p class="hero-lead">
           AI graphics look fake when prompts ask for hype adjectives (<em>cinematic</em>, <em>8k</em>, <em>glowing neon</em>)
-          instead of craft constraints. <strong>howldesign</strong> enforces four style lanes, eight 2-to-3 color matte
-          palettes, zero text inside generated images, and exact safe-zone specs across nine publishing targets.
+          instead of craft constraints. <strong>howldesign</strong> enforces four style lanes, eight curated 2-to-3 color matte
+          palettes (plus a custom color picker), zero text inside generated images, and exact safe-zone specs across nine publishing targets.
         </p>
 
         <div class="hero-cta-row">
@@ -126,21 +126,21 @@
             <div class="control-block">
               <label class="control-label" for="demo-target-select">Target Platform</label>
               <select id="demo-target-select" class="demo-select">
-                <option value="youtube" selected>youtube — 16:9 (1280x720)</option>
-                <option value="linkedin">linkedin — 4:5 (1080x1350)</option>
-                <option value="blog">blog — 1.91:1 OG / 16:9 (1200x630)</option>
-                <option value="instagram">instagram — 4:5 Feed (1080x1350)</option>
-                <option value="facebook">facebook — 1.91:1 (1200x630)</option>
-                <option value="x-twitter">x-twitter — 16:9 (1600x900)</option>
-                <option value="github-readme">github-readme — 16:9 (1280x720)</option>
-                <option value="slide-deck">slide-deck — 16:9 (1920x1080)</option>
-                <option value="general-web">general-web — 16:9 (1600x900)</option>
+                <option value="youtube" selected>youtube: 16:9 (1280x720)</option>
+                <option value="linkedin">linkedin: 4:5 (1080x1350)</option>
+                <option value="blog">blog: 1.91:1 OG / 16:9 (1200x630)</option>
+                <option value="instagram">instagram: 4:5 Feed (1080x1350)</option>
+                <option value="facebook">facebook: 1.91:1 (1200x630)</option>
+                <option value="x-twitter">x-twitter: 16:9 (1600x900)</option>
+                <option value="github-readme">github-readme: 16:9 (1280x720)</option>
+                <option value="slide-deck">slide-deck: 16:9 (1920x1080)</option>
+                <option value="general-web">general-web: 16:9 (1600x900)</option>
               </select>
             </div>
 
             <div class="control-block">
               <span class="control-label">Palette (Curated or Custom 2-3 Hex)</span>
-              <div id="demo-palette-group" class="chip-grid chip-grid-2" role="group" aria-label="Curated palette">
+              <div id="demo-palette-group" class="chip-grid chip-grid-2" role="group" aria-label="Palette selection">
                 <button type="button" class="chip-btn palette-chip" data-demo-palette="swiss-blueprint" aria-pressed="true">
                   <span class="chip-dots" aria-hidden="true">
                     <span class="swatch-dot" style="background:#F4F1EA"></span>
@@ -338,11 +338,12 @@
                 maxlength="42"
                 value="Kill glossy AI slop"
               />
+              <p id="demo-headline-note" class="control-hint" hidden>Headline overlays are omitted for badge-icon (pure mark only).</p>
             </div>
 
             <label class="safezone-toggle" for="demo-safezones">
               <input id="demo-safezones" type="checkbox" checked />
-              <span>Show UI Safe-Zone Guides (dashed vermilion)</span>
+              <span>Show UI Safe-Zone Guides (dashed)</span>
             </label>
           </div>
 
