@@ -57,7 +57,7 @@
       <div class="container">
         <p class="eyebrow">
           <span class="accent-rule" aria-hidden="true"></span>
-          SPEC 1.2.2 / MOBILE-FIRST DESIGN SKILL
+          SPEC 1.2.3 / MOBILE-FIRST DESIGN SKILL
         </p>
         <h1>Stop generating glossy AI slop.</h1>
         <p class="hero-lead">
@@ -753,7 +753,7 @@ return json.NewDecoder(resp.Body).Decode(&amp;m)</code></pre>
           <h2>Before / After Generated Image Showcase</h2>
           <p class="section-lead">
             Three real side-by-side pairs generated with the same image model: left shows the raw unlinted prompt,
-            right shows the output after running <code>howldesign</code>.
+            right shows the art-directed zero-text <code>howldesign</code> illustration paired with a live, toggleable SVG typography overlay.
           </p>
         </div>
 
@@ -790,15 +790,30 @@ return json.NewDecoder(resp.Body).Decode(&amp;m)</code></pre>
               <article class="compare-card compare-after">
                 <div class="compare-card-head">
                   <span class="badge badge-good">AFTER: HOWLDESIGN SKILL</span>
-                  <button type="button" class="mini-copy-btn" data-copy-target="pair-yt-prompt">Copy Prompt</button>
+                  <div class="card-head-actions">
+                    <button type="button" class="mini-copy-btn overlay-toggle-btn" data-toggle-overlay="stage-yt-after" aria-pressed="true">Hide SVG Overlay</button>
+                    <button type="button" class="mini-copy-btn" data-copy-target="pair-yt-prompt">Copy Prompt</button>
+                  </div>
                 </div>
                 <figure class="showcase-figure">
-                  <img
-                    src="./assets/examples/youtube-after.jpg"
-                    width="800"
-                    height="450"
-                    alt="Minimalist 2D Swiss editorial server tower in Prussian navy with one vermilion intake bar on warm uncoated drafting paper, leaving empty negative space on left and bottom-right"
-                  />
+                  <div id="stage-yt-after" class="showcase-stage">
+                    <img
+                      src="./assets/examples/youtube-after.jpg"
+                      width="800"
+                      height="450"
+                      alt="Swiss modernist isometric screenprint cutaway of a modular server monolith in Prussian navy with a bold vermilion vertical busbar on warm gridded drafting paper, keeping the left 42% clear for crisp SVG typography"
+                    />
+                    <svg class="showcase-svg-overlay" viewBox="0 0 800 450" aria-hidden="true" focusable="false">
+                      <text x="48" y="84" fill="#14213D" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" font-weight="700" letter-spacing="1.6">BENCHMARK // 16:9</text>
+                      <rect x="48" y="96" width="48" height="5" fill="#B83227" />
+                      <text x="48" y="156" fill="#14213D" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-size="44" font-weight="700" letter-spacing="-1.2">10X FASTER</text>
+                      <text x="48" y="206" fill="#14213D" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-size="44" font-weight="700" letter-spacing="-1.2">ZERO NOISE.</text>
+                      <text x="48" y="250" fill="#3A4660" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-size="19" font-weight="500">Clean architectural craft</text>
+                      <text x="48" y="274" fill="#3A4660" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-size="19" font-weight="500">beats neon clickbait.</text>
+                      <line x1="48" y1="382" x2="296" y2="382" stroke="#14213D" stroke-width="1.5" stroke-opacity="0.35" />
+                      <text x="48" y="402" fill="#3A4660" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="11" font-weight="700" letter-spacing="1.2">FLAT-VECTOR / SWISS BLUEPRINT</text>
+                    </svg>
+                  </div>
                 </figure>
                 <div class="spec-row">
                   <div>
@@ -814,10 +829,10 @@ return json.NewDecoder(resp.Body).Decode(&amp;m)</code></pre>
                     </div>
                   </div>
                 </div>
-                <pre class="after-prompt-box"><code id="pair-yt-prompt">Flat 2D Swiss editorial vector illustration in a 16:9 composition (1280x720) with a matte screenprint finish on warm uncoated drafting paper (#F4F1EA). Reserve the left 42% as empty matte #F4F1EA negative space for an external SVG headline overlay. On the right center, draw a single minimalist orthographic server tower in solid Prussian drafting navy (#14213D) with one clean horizontal intake bar in matte vermilion ink (#B83227). Keep the bottom-right corner completely empty #F4F1EA paper. Hard flat edges, zero gradients, zero shadows, zero glow. No text, no letters, no numbers, no labels, no arrows, no graphs, no logos, no UI chrome, no watermarks.</code></pre>
+                <pre class="after-prompt-box"><code id="pair-yt-prompt">Bold Swiss modernist architectural editorial screenprint illustration in 16:9 (1280x720) on warm uncoated drafting paper (#F4F1EA) with subtle thin drafting grid hairlines. Fill the right 55% with a dramatically cropped isometric cutaway of a modular server monolith and rack-blade array in solid Prussian drafting navy (#14213D) with crisp layered planes, slotted cooling louvers, deep solid navy geometric shadows, and one bold matte vermilion ink (#B83227) vertical busbar cutting through the structure. Keep the entire left 42% completely clear calm #F4F1EA drafting paper for an external SVG headline overlay. Matte screenprint finish, razor-sharp geometric craft, zero gradients, zero glow. No text, no letters, no numbers, no labels, no arrows, no graphs, no logos, no UI chrome, no watermarks.</code></pre>
                 <ul class="audit-list audit-good">
-                  <li>Zero embedded text, zero hype tokens, crisp silhouette legible at 168x94 px.</li>
-                  <li>Left 42% and bottom-right 220x90 px timestamp corner stay completely calm.</li>
+                  <li>Zero baked-in text: toggle <strong>Hide SVG Overlay</strong> above to inspect the raw raster illustration.</li>
+                  <li>Bold isometric monolith reads with editorial authority while left 42% stays calm for crisp SVG type.</li>
                 </ul>
               </article>
             </div>
@@ -826,7 +841,7 @@ return json.NewDecoder(resp.Body).Decode(&amp;m)</code></pre>
           <section class="showcase-pair" aria-labelledby="pair-li-title">
             <div class="showcase-pair-head">
               <h3 id="pair-li-title">02 &middot; LinkedIn Post (4:5, 1080x1350)</h3>
-              <span class="compare-meta">7 banned tokens stripped &middot; flat-vector + botanical-press</span>
+              <span class="compare-meta">7 banned tokens stripped &middot; hand-inked + botanical-press</span>
             </div>
             <div class="compare-grid">
               <article class="compare-card compare-before">
@@ -855,21 +870,37 @@ return json.NewDecoder(resp.Body).Decode(&amp;m)</code></pre>
               <article class="compare-card compare-after">
                 <div class="compare-card-head">
                   <span class="badge badge-good">AFTER: HOWLDESIGN SKILL</span>
-                  <button type="button" class="mini-copy-btn" data-copy-target="pair-li-prompt">Copy Prompt</button>
+                  <div class="card-head-actions">
+                    <button type="button" class="mini-copy-btn overlay-toggle-btn" data-toggle-overlay="stage-li-after" aria-pressed="true">Hide SVG Overlay</button>
+                    <button type="button" class="mini-copy-btn" data-copy-target="pair-li-prompt">Copy Prompt</button>
+                  </div>
                 </div>
                 <figure class="showcase-figure showcase-figure-portrait">
-                  <img
-                    src="./assets/examples/linkedin-after.jpg"
-                    width="640"
-                    height="800"
-                    loading="lazy"
-                    alt="Clean 2D flat editorial illustration of an industrial pressure valve and horizontal pipes in deep forest pine with a terracotta ochre gate disc on warm stone linen paper"
-                  />
+                  <div id="stage-li-after" class="showcase-stage showcase-stage-portrait">
+                    <img
+                      src="./assets/examples/linkedin-after.jpg"
+                      width="640"
+                      height="800"
+                      loading="lazy"
+                      alt="Hand-inked editorial screenprint of an industrial pressure valve and flanged pipes in deep forest pine ink with a terracotta ochre handwheel on warm stone linen paper, top third reserved for SVG typography"
+                    />
+                    <svg class="showcase-svg-overlay" viewBox="0 0 640 800" aria-hidden="true" focusable="false">
+                      <rect x="28" y="28" width="584" height="744" fill="none" stroke="#1B4332" stroke-width="2" />
+                      <rect x="52" y="49" width="12" height="12" fill="#A64B2A" />
+                      <text x="72" y="60" fill="#1B4332" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" font-weight="700" letter-spacing="1.4">API RELIABILITY // FIELD NOTES</text>
+                      <text x="588" y="60" fill="#1B4332" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" font-weight="700" text-anchor="end">01 / 05</text>
+                      <line x1="52" y1="74" x2="588" y2="74" stroke="#1B4332" stroke-width="1.5" stroke-opacity="0.35" />
+                      <text x="52" y="136" fill="#1B4332" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-size="46" font-weight="700" letter-spacing="-1.1">Five-Nines Uptime</text>
+                      <text x="52" y="188" fill="#A64B2A" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-size="46" font-weight="700" letter-spacing="-1.1">Without the Hype.</text>
+                      <text x="52" y="228" fill="#2D4A3A" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-size="21" font-weight="500">Real pressure relief beats glowing brains.</text>
+                      <text x="52" y="750" fill="#1B4332" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12" font-weight="700" letter-spacing="1.2">HAND-INKED / BOTANICAL PRESS</text>
+                    </svg>
+                  </div>
                 </figure>
                 <div class="spec-row">
                   <div>
                     <span class="spec-label">Style / Target</span>
-                    <p class="spec-value">flat-vector / linkedin</p>
+                    <p class="spec-value">hand-inked / linkedin</p>
                   </div>
                   <div>
                     <span class="spec-label">Palette (3 Hex)</span>
@@ -880,10 +911,10 @@ return json.NewDecoder(resp.Body).Decode(&amp;m)</code></pre>
                     </div>
                   </div>
                 </div>
-                <pre class="after-prompt-box"><code id="pair-li-prompt">Flat 2D Swiss editorial vector illustration in a 4:5 vertical portrait composition (1080x1350) with a matte uncoated screenprint finish on stone linen paper (#F2EFE9). Keep the top 28% completely empty solid calm #F2EFE9 negative space. In the lower two-thirds, centered with generous outer margins, show a single clean industrial pressure valve connected to two straight horizontal pipes rendered in solid deep forest pine (#1B4332) with one closed gate disc in muted terracotta ochre (#A64B2A). Thick uniform geometric shapes, flat solid fills, zero gradients, zero shadows, zero glow. No text, no letters, no numbers, no labels, no logos, no UI chrome, no watermarks.</code></pre>
+                <pre class="after-prompt-box"><code id="pair-li-prompt">Editorial hand-inked spot illustration in a 4:5 vertical portrait composition (1080x1350) printed in matte ink on warm uncoated stone linen cotton paper (#F2EFE9). Reserve the entire top 32% as calm empty #F2EFE9 paper for an external SVG headline overlay. In the lower two-thirds, draw a richly shadowed industrial gate pressure valve with bolted pipe flanges, yoke assembly, and heavy horizontal main pipe in crisp deep forest pine ink (#1B4332), crowned by one solid matte terracotta ochre (#A64B2A) handwheel. Tactile print grain, high-contrast linework, zero gradients, zero glow. No text, no letters, no numbers, no labels, no logos, no UI chrome, no watermarks.</code></pre>
                 <ul class="audit-list audit-good">
-                  <li>One bold metaphor stops the scroll cleanly on bright mobile screens.</li>
-                  <li>Top 28% reserved for crisp external HTML/SVG thesis text; zero embedded glyphs.</li>
+                  <li>Real editorial print craft stops the phone scroll without brain/gear cliches or muddy glow.</li>
+                  <li>Top 32% holds razor-sharp live SVG type and carousel counter; zero text baked into raster art.</li>
                 </ul>
               </article>
             </div>
@@ -921,16 +952,34 @@ return json.NewDecoder(resp.Body).Decode(&amp;m)</code></pre>
               <article class="compare-card compare-after">
                 <div class="compare-card-head">
                   <span class="badge badge-good">AFTER: HOWLDESIGN SKILL</span>
-                  <button type="button" class="mini-copy-btn" data-copy-target="pair-gh-prompt">Copy Prompt</button>
+                  <div class="card-head-actions">
+                    <button type="button" class="mini-copy-btn overlay-toggle-btn" data-toggle-overlay="stage-gh-after" aria-pressed="true">Hide SVG Overlay</button>
+                    <button type="button" class="mini-copy-btn" data-copy-target="pair-gh-prompt">Copy Prompt</button>
+                  </div>
                 </div>
                 <figure class="showcase-figure">
-                  <img
-                    src="./assets/examples/readme-after.jpg"
-                    width="800"
-                    height="450"
-                    loading="lazy"
-                    alt="Bounded matte charcoal slate orthographic network packet router schematic in bone white linework with one safety amber switch gate and clean empty left title zone"
-                  />
+                  <div id="stage-gh-after" class="showcase-stage">
+                    <img
+                      src="./assets/examples/readme-after.jpg"
+                      width="800"
+                      height="450"
+                      loading="lazy"
+                      alt="Bounded matte charcoal slate isometric cutaway blueprint of a modular network packet router chassis in bone white linework with a safety amber switching fabric matrix and clean empty left title zone"
+                    />
+                    <svg class="showcase-svg-overlay" viewBox="0 0 800 450" aria-hidden="true" focusable="false">
+                      <text x="56" y="90" fill="#D97724" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" font-weight="700" letter-spacing="1.6">OPEN-SOURCE ROUTER // v2.4</text>
+                      <rect x="56" y="102" width="48" height="5" fill="#D97724" />
+                      <text x="56" y="164" fill="#EAE6DF" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-size="52" font-weight="700" letter-spacing="-1.4">packetcore</text>
+                      <text x="56" y="208" fill="#C5C0B6" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-size="20" font-weight="500">Deterministic zero-copy</text>
+                      <text x="56" y="234" fill="#C5C0B6" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-size="20" font-weight="500">packet switching in Go.</text>
+                      <rect x="56" y="264" width="114" height="26" fill="none" stroke="#EAE6DF" stroke-width="1.2" stroke-opacity="0.55" />
+                      <text x="113" y="281" fill="#EAE6DF" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="11" font-weight="700" text-anchor="middle">16:9 BOUNDED</text>
+                      <rect x="180" y="264" width="138" height="26" fill="none" stroke="#EAE6DF" stroke-width="1.2" stroke-opacity="0.55" />
+                      <text x="249" y="281" fill="#EAE6DF" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="11" font-weight="700" text-anchor="middle">LIGHT + DARK SAFE</text>
+                      <line x1="56" y1="382" x2="328" y2="382" stroke="#EAE6DF" stroke-width="1.2" stroke-opacity="0.3" />
+                      <text x="56" y="402" fill="#A8A39B" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="11" font-weight="700" letter-spacing="1.2">SCHEMATIC / DARKROOM CARBON</text>
+                    </svg>
+                  </div>
                 </figure>
                 <div class="spec-row">
                   <div>
@@ -946,10 +995,10 @@ return json.NewDecoder(resp.Body).Decode(&amp;m)</code></pre>
                     </div>
                   </div>
                 </div>
-                <pre class="after-prompt-box"><code id="pair-gh-prompt">Architectural orthographic schematic drawing inside a bounded 16:9 matte charcoal slate canvas (#121417) framed by a thin crisp border in uncoated bone white (#EAE6DF) inset 4% from the outer edges. Keep the entire left 42% completely empty solid matte #121417 space. On the right side, draft a single clean orthographic network packet router cross-section using uniform technical pen strokes and sparse dashed construction guides in uncoated bone white (#EAE6DF), highlighting one active routing switch gate in solid matte safety amber (#D97724). Flat ambient lighting, zero gradients, zero glow, zero translucency. No text, no letters, no numbers, no labels, no logos, no code windows, no UI chrome, no watermarks.</code></pre>
+                <pre class="after-prompt-box"><code id="pair-gh-prompt">High-contrast technical engineering cutaway blueprint on a bounded 16:9 matte charcoal slate canvas (#121417) framed by a uniform 2 px border in uncoated bone white (#EAE6DF) inset 4% from all edges with subtle drafting grid ticks. Keep the entire left 42% completely calm empty solid matte #121417 space for an external SVG repository title lockup. Fill the right 54% with a bold isometric technical cutaway of a modular network packet router chassis drawn in crisp bone white (#EAE6DF) pen strokes and solid panel cutouts, highlighting the central switching fabric matrix in solid matte safety amber (#D97724). Flat ambient lighting, zero gradients, zero glow. No text, no letters, no numbers, no labels, no logos, no code windows, no UI chrome, no watermarks.</code></pre>
                 <ul class="audit-list audit-good">
                   <li>Bounded matte frame works cleanly on both GitHub light (#FFFFFF) and dark (#0D1117).</li>
-                  <li>Real engineering drawing aesthetic with zero garbled terminal text or neon haze.</li>
+                  <li>Isometric hardware cutaway plus crisp SVG repo lockup replaces garbled floating code windows.</li>
                 </ul>
               </article>
             </div>

@@ -1493,10 +1493,33 @@
     });
   }
 
+  function initShowcaseOverlayToggles() {
+    var toggles = document.querySelectorAll("[data-toggle-overlay]");
+    toggles.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var stage = document.getElementById(btn.dataset.toggleOverlay);
+        if (!stage) {
+          return;
+        }
+        var isCurrentlyHidden = stage.getAttribute("data-overlay") === "hidden";
+        if (isCurrentlyHidden) {
+          stage.removeAttribute("data-overlay");
+          btn.setAttribute("aria-pressed", "true");
+          btn.textContent = "Hide SVG Overlay";
+        } else {
+          stage.setAttribute("data-overlay", "hidden");
+          btn.setAttribute("aria-pressed", "false");
+          btn.textContent = "Show SVG Overlay";
+        }
+      });
+    });
+  }
+
   initDemoStudio();
   initBundleCopyButtons();
   initMiniCopyButtons();
   initTabs();
   initTargetCopyButtons();
+  initShowcaseOverlayToggles();
   preloadAssets();
 }());
