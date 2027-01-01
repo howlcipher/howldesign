@@ -3,6 +3,7 @@
 (function () {
   var SVG_NS = "http://www.w3.org/2000/svg";
   var assetCache = new Map();
+  var assetInflight = new Map();
 
   var BANNED_BUZZWORDS = [
     "trending on artstation",
@@ -731,10 +732,7 @@
     document.getElementById("demo-svg-code").textContent = cleanSvgMarkup;
   }
 
-  function writeClipboard(text) {
-    if (navigator.clipboard && window.isSecureContext) {
-      return navigator.clipboard.writeText(text);
-    }
+  function execCommandCopy(text) {
     return new Promise(function (resolve, reject) {
       var area = document.createElement("textarea");
       area.value = text;
@@ -742,9 +740,17 @@
       area.style.position = "fixed";
       area.style.left = "-9999px";
       area.style.top = "0";
+      area.style.fontSize = "16px";
       document.body.appendChild(area);
-      area.focus();
+      try {
+        area.focus({ preventScroll: true });
+      } catch (focusErr) {
+        area.focus();
+      }
       area.select();
+      if (area.setSelectionRange) {
+        area.setSelectionRange(0, text.length);
+      }
       try {
         var ok = document.execCommand("copy");
         document.body.removeChild(area);
@@ -758,6 +764,15 @@
         reject(err);
       }
     });
+  }
+
+  function writeClipboard(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).catch(function () {
+        return execCommandCopy(text);
+      });
+    }
+    return execCommandCopy(text);
   }
 
   function flashButton(btn, temporaryText, originalText) {
@@ -777,13 +792,77 @@
     if (assetCache.has(assetPath)) {
       return Promise.resolve(assetCache.get(assetPath));
     }
-    return fetch(assetPath, { cache: "no-store" }).then(function (response) {
-      if (!response.ok) {
-        throw new Error("HTTP " + response.status + " fetching " + assetPath);
-      }
-      return response.text().then(function (text) {
+    if (assetInflight.has(assetPath)) {
+      return assetInflight.get(assetPath);
+    }
+    var req = fetch(assetPath, { cache: "no-store" })
+      .then(function (response) {
+        if (!response.ok) {
+          throw new Error("HTTP " + response.status + " fetching " + assetPath);
+        }
+        return response.text();
+      })
+      .then(function (text) {
         assetCache.set(assetPath, text);
+        assetInflight.delete(assetPath);
         return text;
+      })
+      .catch(function (err) {
+        assetInflight.delete(assetPath);
+        throw err;
+      });
+    assetInflight.set(assetPath, req);
+    return req;
+  }
+
+  function preloadAssets() {
+    if (typeof fetch !== "function") {
+      return;
+    }
+    [
+      "./assets/howldesign-portable.md",
+      "./assets/howldesign-compact.md"
+    ].forEach(function (path) {
+      fetchAssetText(path).catch(function () {
+        // Ignore background preload failures (for example offline file:// opens).
+      });
+    });
+  }
+
+  function copyAssetWithGesture(assetPath) {
+    if (assetCache.has(assetPath)) {
+      var cached = assetCache.get(assetPath);
+      return writeClipboard(cached).then(function () {
+        return cached.length;
+      });
+    }
+    if (
+      navigator.clipboard &&
+      navigator.clipboard.write &&
+      typeof ClipboardItem !== "undefined" &&
+      window.isSecureContext
+    ) {
+      var resolvedLength = 0;
+      var textPromise = fetchAssetText(assetPath).then(function (text) {
+        resolvedLength = text.length;
+        return new Blob([text], { type: "text/plain" });
+      });
+      var item = new ClipboardItem({ "text/plain": textPromise });
+      return navigator.clipboard.write([item])
+        .then(function () {
+          return resolvedLength;
+        })
+        .catch(function () {
+          return fetchAssetText(assetPath).then(function (text) {
+            return writeClipboard(text).then(function () {
+              return text.length;
+            });
+          });
+        });
+    }
+    return fetchAssetText(assetPath).then(function (text) {
+      return writeClipboard(text).then(function () {
+        return text.length;
       });
     });
   }
@@ -805,17 +884,15 @@
         var assetPath = btn.dataset.asset;
         var originalLabel = btn.dataset.label || btn.textContent.trim();
         btn.disabled = true;
-        fetchAssetText(assetPath)
-          .then(function (text) {
-            return writeClipboard(text).then(function () {
-              var count = text.length.toLocaleString();
-              flashButton(btn, "Copied (" + count + " chars)", originalLabel);
-              setStatus(
-                statusEl,
-                "Copied " + count + " characters from " + assetPath + " to clipboard.",
-                false
-              );
-            });
+        copyAssetWithGesture(assetPath)
+          .then(function (charCount) {
+            var count = charCount.toLocaleString();
+            flashButton(btn, "Copied (" + count + " chars)", originalLabel);
+            setStatus(
+              statusEl,
+              "Copied " + count + " characters from " + assetPath + " to clipboard.",
+              false
+            );
           })
           .catch(function (err) {
             setStatus(
@@ -1064,4 +1141,5 @@
   initMiniCopyButtons();
   initTabs();
   initScenarios();
+  preloadAssets();
 }());

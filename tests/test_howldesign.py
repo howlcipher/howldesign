@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import re
 import shutil
+import struct
 import subprocess
 import sys
 import tempfile
@@ -83,6 +84,7 @@ class TestHowlDesignCore(unittest.TestCase):
             "docs/assets/howldesign-compact.md",
             "docs/assets/manifest.json",
             "docs/assets/og-card.png",
+            "docs/assets/apple-touch-icon.png",
             ".github/workflows/build-portable.yml",
         )
         for rel in required:
@@ -370,11 +372,32 @@ class TestDocsSite(unittest.TestCase):
         self.assertIn("./assets/manifest.json", html)
         self.assertIn(zip_url, html)
         self.assertIn(f'property="og:url" content="{og_url}"', html)
+        self.assertIn('property="og:site_name" content="howldesign"', html)
         self.assertIn(f'property="og:image" content="{og_image}"', html)
+        self.assertIn(
+            f'property="og:image:secure_url" content="{og_image}"', html
+        )
+        self.assertIn('property="og:image:type" content="image/png"', html)
         self.assertIn(f'name="twitter:image" content="{og_image}"', html)
+        icon_url = (
+            "https://howlcipher.github.io/howldesign/"
+            "assets/apple-touch-icon.png"
+        )
+        self.assertIn(
+            f'rel="apple-touch-icon" sizes="180x180" href="{icon_url}"', html
+        )
         og_path = REPO_ROOT / "docs" / "assets" / "og-card.png"
-        self.assertTrue(og_path.is_file())
-        self.assertGreater(og_path.stat().st_size, 0)
+        icon_path = REPO_ROOT / "docs" / "assets" / "apple-touch-icon.png"
+        for img_path, expected_dims in (
+            (og_path, (1200, 630)),
+            (icon_path, (180, 180)),
+        ):
+            with self.subTest(image=img_path.name):
+                raw = img_path.read_bytes()
+                self.assertEqual(raw[:8], b"\x89PNG\r\n\x1a\n")
+                self.assertEqual(raw[12:16], b"IHDR")
+                width, height = struct.unpack(">II", raw[16:24])
+                self.assertEqual((width, height), expected_dims)
         for element_id in (
             "demo",
             "demo-style-group",
@@ -421,6 +444,9 @@ class TestDocsSite(unittest.TestCase):
         self.assertIn("createElementNS", js)
         self.assertIn("lintPromptText", js)
         self.assertIn("BANNED_BUZZWORDS", js)
+        self.assertIn("ClipboardItem", js)
+        self.assertIn("setSelectionRange", js)
+        self.assertIn("preloadAssets", js)
         self.assertIn("navigator.clipboard", js)
         self.assertIn("execCommand", js)
         self.assertIn("ArrowRight", js)

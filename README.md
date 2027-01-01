@@ -48,7 +48,8 @@ howldesign/
 │       ├── howldesign-portable.md # Synced copy fetched by Copy Full Skill
 │       ├── howldesign-compact.md  # Synced copy fetched by Copy Compact Skill
 │       ├── manifest.json          # Synced copy for direct Go/CLI download
-│       └── og-card.png            # 1200x630 Swiss Blueprint social preview card
+│       ├── og-card.png            # 1200x630 Swiss Blueprint social preview card
+│       └── apple-touch-icon.png   # 180x180 iOS/iMessage touch icon
 ├── tests/
 │   └── test_howldesign.py         # Automated validation and contract test suite
 └── .github/
