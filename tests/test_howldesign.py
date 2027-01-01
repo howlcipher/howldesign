@@ -432,6 +432,19 @@ class TestDocsSite(unittest.TestCase):
             "demo-style-group",
             "demo-target-select",
             "demo-palette-group",
+            "custom-palette-btn",
+            "demo-custom-palette",
+            "custom-ground-picker",
+            "custom-ground-hex",
+            "custom-structure-picker",
+            "custom-structure-hex",
+            "custom-accent-enabled",
+            "custom-accent-picker",
+            "custom-accent-hex",
+            "custom-swap-btn",
+            "custom-seed-btn",
+            "custom-copy-hex-btn",
+            "custom-contrast-status",
             "demo-input",
             "demo-svg-host",
             "copy-full-btn",
@@ -473,6 +486,10 @@ class TestDocsSite(unittest.TestCase):
         self.assertIn("createElementNS", js)
         self.assertIn("lintPromptText", js)
         self.assertIn("BANNED_BUZZWORDS", js)
+        self.assertIn("customPalette", js)
+        self.assertIn("contrastRatio", js)
+        self.assertIn("isHarshNeon", js)
+        self.assertIn("getActivePalette", js)
         self.assertIn("ClipboardItem", js)
         self.assertIn("setSelectionRange", js)
         self.assertIn("preloadAssets", js)

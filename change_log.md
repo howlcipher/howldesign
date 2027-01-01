@@ -2,6 +2,13 @@
 
 All notable changes to `howldesign` are recorded in this file.
 
+## 1.2.1 (2027-01-01)
+
+### Added
+- **Custom 2-to-3 Color Palette Picker (`docs/index.html`, `docs/styles.css`, `docs/app.js`):** Added an interactive custom palette panel inside the Live Demo Studio with bidirectional native `<input type="color">` and uppercase hex text inputs, 2-color duotone toggle (3rd accent checkbox), Swap Ground / Structure, Seed From Last Curated, and Copy Hexes actions.
+- **Live WCAG 2.1 Contrast & Anti-Neon Guardrails (`docs/app.js`):** Added `contrastRatio`, `isHarshNeon`, and `getActivePalette` checks powering a live `aria-live="polite"` contrast status bar and Live Slop Audit warnings when Ground/Structure falls below `4.5:1`, Ground/Accent falls below `3.0:1`, or harsh pure-neon hexes are chosen.
+- **Docs & Tests (`README.md`, `tests/test_howldesign.py`):** Documented the custom palette picker, corrected stale palette count references (`4 palettes` -> `8 palettes`), and asserted all custom picker element IDs and JS helper symbols while keeping zero CSS `gradient()` and zero `innerHTML`.
+
 ## 1.2.0 (2027-01-01)
 
 ### Added

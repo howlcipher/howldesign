@@ -4,7 +4,7 @@ A portable, Markdown-first anti-slop visual design skill, prompt-linting workflo
 
 `howldesign` prevents generic, glossy, obviously AI-generated graphics by enforcing concrete rules: zero hype buzzwords, strict 2-to-3 color matte palettes, zero embedded text inside generated images, optional SVG/HTML typography overlays, and exact UI safe-zone specs across nine platforms.
 
-**Live interactive demo & mobile install hub:** https://howlcipher.github.io/howldesign/#demo
+**Live interactive demo & mobile install hub:** https://howlcipher.github.io/howldesign/#demo (includes an interactive Custom Palette Color Picker with a 2-to-3 color cap, duotone toggle, and live WCAG 2.1 contrast plus harsh-neon guardrails).
 
 ## Repository Structure
 
@@ -23,7 +23,7 @@ howldesign/
 │   ├── hand-inked.md              # Dip-pen/woodcut ink illustration on cotton paper
 │   └── badge-icon.md              # Minimal circular/square marks for repos and apps
 ├── palettes/
-│   └── palettes.md                # 4 curated 2-to-3 color palettes with exact hex codes
+│   └── palettes.md                # 8 curated 2-to-3 color palettes with exact hex codes
 ├── targets/
 │   ├── linkedin.md                # 4:5 portrait or 1:1 square
 │   ├── youtube.md                 # 16:9 (1280x720) with bottom-right timestamp safe zone

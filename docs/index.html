@@ -106,8 +106,8 @@
           <p class="section-tag">SECTION 01</p>
           <h2>Interactive Live Skill Demo</h2>
           <p class="section-lead">
-            Paste a messy prompt, choose a style lane, target platform, and matte palette, and watch
-            <code>howldesign</code> strip slop tokens, protect UI safe zones, and emit a clean prompt plus SVG overlay.
+            Paste a messy prompt, choose a style lane, target platform, and curated or custom 2-to-3 color palette,
+            and watch <code>howldesign</code> strip slop tokens, protect UI safe zones, and emit a clean prompt plus SVG overlay.
           </p>
         </div>
 
@@ -139,7 +139,7 @@
             </div>
 
             <div class="control-block">
-              <span class="control-label">Curated Palette (2-3 Hex Max)</span>
+              <span class="control-label">Palette (Curated or Custom 2-3 Hex)</span>
               <div id="demo-palette-group" class="chip-grid chip-grid-2" role="group" aria-label="Curated palette">
                 <button type="button" class="chip-btn palette-chip" data-demo-palette="swiss-blueprint" aria-pressed="true">
                   <span class="chip-dots" aria-hidden="true">
@@ -203,6 +203,111 @@
                   </span>
                   <span>Monolith Slate</span>
                 </button>
+                <button
+                  type="button"
+                  id="custom-palette-btn"
+                  class="chip-btn palette-chip palette-chip-wide"
+                  data-demo-palette="custom"
+                  aria-pressed="false"
+                  aria-controls="demo-custom-palette"
+                  aria-expanded="false"
+                >
+                  <span class="chip-dots" aria-hidden="true">
+                    <span id="custom-dot-ground" class="swatch-dot" style="background:#F4F1EA"></span>
+                    <span id="custom-dot-structure" class="swatch-dot" style="background:#14213D"></span>
+                    <span id="custom-dot-accent" class="swatch-dot" style="background:#B83227"></span>
+                  </span>
+                  <span>Custom Palette (Color Picker)</span>
+                </button>
+              </div>
+              <div id="demo-custom-palette" class="custom-palette-panel" hidden>
+                <p class="custom-palette-hint">
+                  Pick 2 or 3 matte hex colors (60-30-10). Ground vs. Structure should reach WCAG AA (&gt;= 4.5:1).
+                </p>
+                <div class="custom-color-row">
+                  <label class="custom-color-label" for="custom-ground-hex">Ground (60%)</label>
+                  <div class="custom-color-inputs">
+                    <input
+                      type="color"
+                      id="custom-ground-picker"
+                      class="color-swatch-input"
+                      value="#f4f1ea"
+                      aria-label="Ground color picker"
+                    />
+                    <input
+                      type="text"
+                      id="custom-ground-hex"
+                      class="hex-input"
+                      value="#F4F1EA"
+                      maxlength="7"
+                      inputmode="text"
+                      spellcheck="false"
+                      autocomplete="off"
+                      aria-label="Ground hex code"
+                    />
+                  </div>
+                </div>
+                <div class="custom-color-row">
+                  <label class="custom-color-label" for="custom-structure-hex">Structure (30%)</label>
+                  <div class="custom-color-inputs">
+                    <input
+                      type="color"
+                      id="custom-structure-picker"
+                      class="color-swatch-input"
+                      value="#14213d"
+                      aria-label="Structure color picker"
+                    />
+                    <input
+                      type="text"
+                      id="custom-structure-hex"
+                      class="hex-input"
+                      value="#14213D"
+                      maxlength="7"
+                      inputmode="text"
+                      spellcheck="false"
+                      autocomplete="off"
+                      aria-label="Structure hex code"
+                    />
+                  </div>
+                </div>
+                <div id="custom-accent-row" class="custom-color-row custom-accent-row">
+                  <label class="custom-accent-toggle" for="custom-accent-enabled">
+                    <input id="custom-accent-enabled" type="checkbox" checked />
+                    <span>3rd Accent Color (10%)</span>
+                  </label>
+                  <div class="custom-color-inputs">
+                    <input
+                      type="color"
+                      id="custom-accent-picker"
+                      class="color-swatch-input"
+                      value="#b83227"
+                      aria-label="Accent color picker"
+                    />
+                    <input
+                      type="text"
+                      id="custom-accent-hex"
+                      class="hex-input"
+                      value="#B83227"
+                      maxlength="7"
+                      inputmode="text"
+                      spellcheck="false"
+                      autocomplete="off"
+                      aria-label="Accent hex code"
+                    />
+                  </div>
+                </div>
+                <div class="custom-palette-actions">
+                  <button type="button" id="custom-swap-btn" class="preset-btn">Swap Ground / Structure</button>
+                  <button type="button" id="custom-seed-btn" class="preset-btn">Seed From Last Curated</button>
+                  <button type="button" id="custom-copy-hex-btn" class="preset-btn">Copy Hexes</button>
+                </div>
+                <div
+                  id="custom-contrast-status"
+                  class="custom-contrast-bar"
+                  role="status"
+                  aria-live="polite"
+                  data-level="pass"
+                ></div>
               </div>
             </div>
 
@@ -314,7 +419,7 @@
                 Copy Full Skill (Gems / Projects)
               </button>
               <p class="action-meta">
-                Complete skill: rules, 4 styles, 4 palettes, and 9 targets. Best for Claude Projects, Gemini Gems, and Custom GPTs.
+                Complete skill: rules, 4 styles, 8 palettes, and 9 targets. Best for Claude Projects, Gemini Gems, and Custom GPTs.
               </p>
             </div>
 
