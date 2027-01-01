@@ -2,6 +2,13 @@
 
 All notable changes to `howldesign` are recorded in this file.
 
+## 1.1.1 (2027-01-01)
+
+### Fixed
+- **iOS Safari & restricted-WebView clipboard copy (`docs/app.js`):** Added eager background preload of `howldesign-portable.md` and `howldesign-compact.md` with inflight deduplication so taps copy synchronously inside the user gesture; added `ClipboardItem` Promise support when uncached on WebKit/Safari; hardened the textarea fallback with `font-size: 16px`, `preventScroll`, and `setSelectionRange(0, text.length)` plus automatic fallback when `writeText` rejects.
+- **Apple / OpenGraph unfurl polish (`docs/index.html`, `docs/assets/apple-touch-icon.png`):** Added `og:site_name`, `og:image:secure_url`, `og:image:type`, inline SVG favicon, and a rendered `180x180` Swiss Blueprint `apple-touch-icon.png`.
+- **Tests (`tests/test_howldesign.py`):** Added stdlib PNG header/IHDR dimension checks (`1200x630` `og-card.png`, `180x180` `apple-touch-icon.png`), Apple/OG meta tag assertions, and `ClipboardItem`/`setSelectionRange`/`preloadAssets` assertions.
+
 ## 1.1.0 (2026-12-30)
 
 ### Added
